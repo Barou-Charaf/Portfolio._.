@@ -52,6 +52,7 @@ export type Portfolio = {
   skill_categories: ContentRecord[];
   technologies: ContentRecord[];
   project_images: ContentRecord[];
+  media: ContentRecord[];
 };
 export const localized = (r: ContentRecord, key: 'title' | 'description', locale: Locale) =>
   String(locale === 'fr' && r[`${key}_fr`] ? r[`${key}_fr`] : r[key] || '');

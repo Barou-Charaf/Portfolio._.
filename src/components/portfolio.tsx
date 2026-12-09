@@ -1,8 +1,6 @@
 import Link from 'next/link';
 import Image from 'next/image';
 import {
-  Github,
-  Linkedin,
   Download,
   Code2,
   Server,
@@ -20,6 +18,7 @@ import {
   Check,
   ExternalLink,
 } from 'lucide-react';
+import { Github, Linkedin } from '@/components/ui/brand-icons';
 import type { Locale, Portfolio } from '@/lib/types';
 import { field, localized, strings } from '@/lib/types';
 import { dict } from '@/lib/i18n';
@@ -128,7 +127,7 @@ export function PortfolioPage({ data, locale }: { data: Portfolio; locale: Local
       <section id="projects" className="section">
         <Reveal>
           <SectionHeading kicker={t.projects} title={t.work} description={t.workDesc} />
-          <Projects projects={data.projects} locale={locale} />
+          <Projects projects={data.projects} locale={locale} media={data.media} />
         </Reveal>
       </section>
     ),

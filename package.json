@@ -3,11 +3,11 @@
   "version": "1.0.0",
   "private": true,
   "scripts": {
-    "dev": "next dev --hostname 0.0.0.0",
-    "build": "next build",
+    "dev": "next dev --hostname 0.0.0.0 --webpack",
+    "build": "next build --webpack",
     "start": "next start --hostname 0.0.0.0",
     "lint": "eslint .",
-    "typecheck": "tsc --noEmit",
+    "typecheck": "next typegen && tsc --noEmit",
     "test": "vitest run",
     "test:e2e": "playwright test",
     "snapshot": "node --env-file=.env.local scripts/snapshot.mjs"
@@ -22,7 +22,7 @@
     "@supabase/supabase-js": "^2.120.0",
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
-    "lucide-react": "^0.468.0",
+    "lucide-react": "^1.89.0",
     "motion": "^12.23.24",
     "next": "^16.5.1",
     "react": "^19.3.1",
@@ -48,5 +48,8 @@
     "typescript": "^5.9.3",
     "vitest": "^4.0.0"
   },
-  "type": "module"
+  "type": "module",
+  "engines": {
+    "node": ">=24 <25"
+  }
 }

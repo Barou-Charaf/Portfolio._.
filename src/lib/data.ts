@@ -15,6 +15,7 @@ export const publicTables = [
   'skill_categories',
   'technologies',
   'project_images',
+  'media',
 ] as const;
 const readLive = unstable_cache(
   async (): Promise<Portfolio> => {

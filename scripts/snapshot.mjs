@@ -25,6 +25,7 @@ for (const table of [
   'skill_categories',
   'technologies',
   'project_images',
+  'media',
 ]) {
   const { data, error } = await db
     .from(table)

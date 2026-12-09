@@ -3,7 +3,8 @@ import Image from 'next/image';
 import { notFound } from 'next/navigation';
 import type { Metadata } from 'next';
 import ReactMarkdown from 'react-markdown';
-import { Github, ExternalLink, ChevronLeft, Check } from 'lucide-react';
+import { ExternalLink, ChevronLeft, Check } from 'lucide-react';
+import { Github } from '@/components/ui/brand-icons';
 import { getPortfolio, siteUrl } from '@/lib/data';
 import { dict } from '@/lib/i18n';
 import { field, localized, strings, type Locale } from '@/lib/types';
@@ -37,6 +38,9 @@ export default async function Project({ params }: Props) {
     p = data.projects.find((p) => p.data.slug === slug);
   if (!p) notFound();
   const index = data.projects.indexOf(p);
+  const alts = Object.fromEntries(
+    (data.media || []).map((m) => [field(m, 'url'), field(m, 'alt')]),
+  );
   const images = [
     ...new Set([
       ...strings(p.data.gallery),
@@ -90,7 +94,7 @@ export default async function Project({ params }: Props) {
           {field(p, 'cover') ? (
             <Image
               src={field(p, 'cover')}
-              alt={localized(p, 'title', locale)}
+              alt={alts[field(p, 'cover')] || localized(p, 'title', locale)}
               width={1400}
               height={700}
               unoptimized
@@ -135,13 +139,13 @@ export default async function Project({ params }: Props) {
             {field(p, 'architecture') && (
               <section className="prose">
                 <h2>{t.architecture}</h2>
-                <Gallery images={[field(p, 'architecture')]} title={t.architecture} />
+                <Gallery images={[field(p, 'architecture')]} title={t.architecture} alts={alts} />
               </section>
             )}
             {images.length > 0 && (
               <section className="prose">
                 <h2>{t.gallery}</h2>
-                <Gallery images={images} title={localized(p, 'title', locale)} />
+                <Gallery images={images} title={localized(p, 'title', locale)} alts={alts} />
               </section>
             )}
           </div>

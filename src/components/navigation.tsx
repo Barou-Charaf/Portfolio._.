@@ -26,6 +26,7 @@ export function Navigation({
     [active, setActive] = useState('home');
   const links = nav.filter((n) => n === 'home' || sections.includes(n));
   useEffect(() => {
+    document.documentElement.lang = locale;
     const key = (e: KeyboardEvent) => {
       if ((e.metaKey || e.ctrlKey) && e.key === 'k') {
         e.preventDefault();
@@ -45,7 +46,7 @@ export function Navigation({
       window.removeEventListener('keydown', key);
       observer.disconnect();
     };
-  }, []);
+  }, [locale, path]);
   function toggleTheme() {
     const next = document.documentElement.dataset.theme === 'light' ? 'dark' : 'light';
     setTheme(next);

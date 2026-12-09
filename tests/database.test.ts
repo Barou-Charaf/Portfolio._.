@@ -19,8 +19,8 @@ beforeAll(async () => {
     '',
   );
   await db.exec(migration);
-  await db.exec(readFileSync('supabase/seed.sql', 'utf8'));
   await db.exec(readFileSync('supabase/migrations/202612090002_relations.sql', 'utf8'));
+  await db.exec(readFileSync('supabase/seed.sql', 'utf8'));
   await db.exec(
     `insert into auth.users values('${admin}'),('${outsider}');insert into public.administrators values('${admin}',now());grant usage on schema public,auth,storage to anon,authenticated,service_role;grant all on all tables in schema public to anon,authenticated,service_role;grant all on all tables in schema storage to anon,authenticated,service_role;insert into public.projects(title,published,data) values('Private draft',false,'{"slug":"private-draft"}');`,
   );
@@ -88,7 +88,9 @@ describe.sequential('real PostgreSQL authorization policies', () => {
     await role('authenticated', admin);
     const relations = await db.query('select * from public.project_technologies');
     expect(relations.rows.length).toBeGreaterThan(20);
-    const projects = await db.query<{category_id:string}>('select category_id from public.projects where published');
+    const projects = await db.query<{ category_id: string }>(
+      'select category_id from public.projects where published',
+    );
     expect(projects.rows.every((p) => p.category_id)).toBe(true);
   });
   it('selects only one active resume per language', async () => {

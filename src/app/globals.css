@@ -3175,6 +3175,15 @@ td > small {
     font-size: 10px;
   }
 }
-.profile-headline{color:var(--accent-light)!important;font-size:12px!important;line-height:1.8!important;margin-bottom:14px!important}
-:root[data-theme=light] .role-rotator{color:#545063}
-:root[data-theme=light] .contact-form label{color:#565160}
+.profile-headline {
+  color: var(--accent-light) !important;
+  font-size: 12px !important;
+  line-height: 1.8 !important;
+  margin-bottom: 14px !important;
+}
+:root[data-theme='light'] .role-rotator {
+  color: #545063;
+}
+:root[data-theme='light'] .contact-form label {
+  color: #565160;
+}

@@ -2,7 +2,8 @@
 import { useState } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
-import { Search, ExternalLink, Github, Star, Plus, Minus } from 'lucide-react';
+import { Search, ExternalLink, Star, Plus, Minus } from 'lucide-react';
+import { Github } from '@/components/ui/brand-icons';
 import { type ContentRecord, type Locale, localized, strings, field } from '@/lib/types';
 import { dict } from '@/lib/i18n';
 import { safeUrl } from '@/lib/utils';
@@ -11,10 +12,12 @@ export function ProjectCard({
   project,
   index,
   locale,
+  coverAlt,
 }: {
   project: ContentRecord;
   index: number;
   locale: Locale;
+  coverAlt?: string;
 }) {
   const t = dict(locale);
   const [expanded, setExpanded] = useState(false);
@@ -44,7 +47,7 @@ export function ProjectCard({
         {field(project, 'cover') ? (
           <Image
             src={field(project, 'cover')}
-            alt={localized(project, 'title', locale)}
+            alt={coverAlt || localized(project, 'title', locale)}
             width={720}
             height={400}
             unoptimized
@@ -133,7 +136,15 @@ export function ProjectCard({
     </article>
   );
 }
-export function Projects({ projects, locale }: { projects: ContentRecord[]; locale: Locale }) {
+export function Projects({
+  projects,
+  locale,
+  media = [],
+}: {
+  projects: ContentRecord[];
+  locale: Locale;
+  media?: ContentRecord[];
+}) {
   const [filter, setFilter] = useState('all'),
     [search, setSearch] = useState('');
   const t = dict(locale);
@@ -172,7 +183,13 @@ export function Projects({ projects, locale }: { projects: ContentRecord[]; loca
       </div>
       <div className="project-grid">
         {visible.map((p) => (
-          <ProjectCard key={p.id} project={p} index={projects.indexOf(p)} locale={locale} />
+          <ProjectCard
+            key={p.id}
+            project={p}
+            index={projects.indexOf(p)}
+            locale={locale}
+            coverAlt={field(media.find((m) => field(m, 'url') === field(p, 'cover')) || p, 'alt')}
+          />
         ))}
       </div>
       {!visible.length && (
