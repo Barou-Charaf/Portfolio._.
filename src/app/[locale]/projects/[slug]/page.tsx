@@ -1,0 +1,178 @@
+import Link from 'next/link';
+import Image from 'next/image';
+import { notFound } from 'next/navigation';
+import type { Metadata } from 'next';
+import ReactMarkdown from 'react-markdown';
+import { Github, ExternalLink, ChevronLeft, Check } from 'lucide-react';
+import { getPortfolio, siteUrl } from '@/lib/data';
+import { dict } from '@/lib/i18n';
+import { field, localized, strings, type Locale } from '@/lib/types';
+import { safeUrl } from '@/lib/utils';
+import { Navigation } from '@/components/navigation';
+import { ProjectArt } from '@/components/project-art';
+import { ProjectCard } from '@/components/projects';
+import { Gallery } from '@/components/gallery';
+import { Button } from '@/components/ui/button';
+type Props = { params: Promise<{ locale: string; slug: string }> };
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const { locale, slug } = await params;
+  const data = await getPortfolio();
+  const p = data.projects.find((p) => p.data.slug === slug);
+  return {
+    title: p ? localized(p, 'title', locale as Locale) : 'Project not found',
+    description: p ? localized(p, 'description', locale as Locale) : '',
+    alternates: {
+      canonical: `${siteUrl()}/${locale}/projects/${slug}`,
+      languages: { en: `${siteUrl()}/en/projects/${slug}`, fr: `${siteUrl()}/fr/projects/${slug}` },
+    },
+    openGraph: { images: [(p && field(p, 'cover')) || '/opengraph-image'] },
+  };
+}
+export default async function Project({ params }: Props) {
+  const { locale: l, slug } = await params;
+  if (!['en', 'fr'].includes(l)) notFound();
+  const locale = l as Locale,
+    t = dict(locale),
+    data = await getPortfolio(),
+    p = data.projects.find((p) => p.data.slug === slug);
+  if (!p) notFound();
+  const index = data.projects.indexOf(p);
+  const images = [...new Set([
+    ...strings(p.data.gallery),
+    ...data.project_images.filter((i) => i.data.project_slug === slug).map((i) => field(i, 'url')),
+  ])];
+  return (
+    <>
+      <Navigation locale={locale} sections={data.settings.sections} />
+      <main className="container project-detail">
+        <Link href={`/${locale}#projects`} className="back-link">
+          <ChevronLeft size={16} />
+          {t.back}
+        </Link>
+        <div className="project-detail-header">
+          <p className="section-kicker">
+            <span />
+            {field(p, 'category')}
+          </p>
+          <h1>{localized(p, 'title', locale)}</h1>
+          <p className="muted">{localized(p, 'description', locale)}</p>
+          <div className="badges">
+            {strings(p.data.technologies).map((tech) => (
+              <span className="badge" key={tech}>
+                {tech}
+              </span>
+            ))}
+          </div>
+          <div className="detail-actions">
+            {safeUrl(p.data.repository) && (
+              <Button asChild variant="outline">
+                <a href={safeUrl(p.data.repository)} target="_blank" rel="noreferrer">
+                  <Github size={16} />
+                  GitHub
+                </a>
+              </Button>
+            )}
+            {safeUrl(p.data.demo) && (
+              <Button asChild>
+                <a href={safeUrl(p.data.demo)} target="_blank" rel="noreferrer">
+                  <ExternalLink size={16} />
+                  Live demo
+                </a>
+              </Button>
+            )}
+          </div>
+        </div>
+        <div className="detail-cover">
+          {field(p, 'cover') ? (
+            <Image
+              src={field(p, 'cover')}
+              alt={localized(p, 'title', locale)}
+              width={1400}
+              height={700}
+              unoptimized
+            />
+          ) : (
+            <>
+              <ProjectArt index={index} />
+              <p className="muted small">{t.illustration}</p>
+            </>
+          )}
+        </div>
+        <div className="detail-layout">
+          <div>
+            {(['overview', 'problem', 'solution', 'challenges', 'lessons'] as const).map(
+              (key) =>
+                field(p, key, locale) && (
+                  <section className="prose" key={key}>
+                    <h2>{t[key]}</h2>
+                    <ReactMarkdown>{field(p, key, locale)}</ReactMarkdown>
+                  </section>
+                ),
+            )}
+            {!field(p, 'overview', locale) && (
+              <section className="prose">
+                <h2>{t.overview}</h2>
+                <p>{localized(p, 'description', locale)}</p>
+              </section>
+            )}
+            <section className="prose">
+              <h2>{t.features}</h2>
+              <ul className="detail-features">
+                {strings(
+                  locale === 'fr' && p.data.features_fr ? p.data.features_fr : p.data.features,
+                ).map((f) => (
+                  <li key={f}>
+                    <Check size={16} />
+                    {f}
+                  </li>
+                ))}
+              </ul>
+            </section>
+            {field(p, 'architecture') && (
+              <section className="prose">
+                <h2>{t.architecture}</h2>
+                <Gallery images={[field(p, 'architecture')]} title={t.architecture} />
+              </section>
+            )}
+            {images.length > 0 && (
+              <section className="prose">
+                <h2>{t.gallery}</h2>
+                <Gallery images={images} title={localized(p, 'title', locale)} />
+              </section>
+            )}
+          </div>
+          <aside className="panel project-aside">
+            <p className="section-kicker">{t.tech}</p>
+            {strings(p.data.technologies).map((tech) => (
+              <p key={tech}>
+                <span className="accent mono">◆</span> {tech}
+              </p>
+            ))}
+            {field(p, 'status') && <p>{field(p, 'status', locale)}</p>}
+          </aside>
+        </div>
+        <section className="section">
+          <h2>{t.related}</h2>
+          <div className="project-grid related-grid">
+            {data.projects
+              .filter((r) => r.id !== p.id)
+              .sort(
+                (a, b) =>
+                  Number(b.data.category === p.data.category) -
+                  Number(a.data.category === p.data.category),
+              )
+              .slice(0, 3)
+              .map((r) => (
+                <ProjectCard
+                  key={r.id}
+                  project={r}
+                  index={data.projects.indexOf(r)}
+                  locale={locale}
+                />
+              ))}
+          </div>
+        </section>
+      </main>
+    </>
+  );
+}

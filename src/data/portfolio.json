@@ -1,0 +1,2078 @@
+{
+  "profile": {
+    "name": "Charaf Barou",
+    "headline": "Software Engineering Student | Java & Spring Boot | Microservices | Distributed Systems | DevOps",
+    "headline_fr": "Étudiant en génie logiciel | Java & Spring Boot | Microservices | Systèmes distribués | DevOps",
+    "biography": "I am a final-year Software Engineering student at ENSET Mohammedia, specializing in Software Engineering and Distributed Information Systems (GLSID). I enjoy solving complex technical problems, designing secure REST APIs, working with relational databases, and building scalable applications using modern software engineering practices.",
+    "biography_fr": "Étudiant en dernière année à l’ENSET Mohammedia, spécialisé en Génie du Logiciel et des Systèmes Informatiques Distribués (GLSID), j’aime résoudre des problèmes techniques complexes, concevoir des API REST sécurisées et construire des applications évolutives.",
+    "email": "cber808@gmail.com",
+    "location": "Fkih Ben Salah, Morocco",
+    "github": "https://github.com/Barou-Charaf",
+    "linkedin": "https://www.linkedin.com/in/charaf-barou-7b75162b0/",
+    "available": true,
+    "availability": "Open to PFE opportunities",
+    "availability_fr": "Disponible pour un stage PFE",
+    "internship_start": "2027-02-01",
+    "internship_months": 6,
+    "objectives": "Grow as a backend software engineer, contributing to reliable, secure, distributed enterprise applications.",
+    "objectives_fr": "Évoluer en tant qu’ingénieur backend et contribuer à des applications distribuées fiables et sécurisées."
+  },
+  "settings": {
+    "title": "Charaf Barou — Software Engineer",
+    "description": "Software engineering student specializing in Java, Spring Boot, distributed systems and DevOps. Available for a six-month PFE internship starting February 2027.",
+    "description_fr": "Étudiant en génie logiciel spécialisé en Java, Spring Boot, systèmes distribués et DevOps. Disponible pour un stage PFE de six mois dès février 2027.",
+    "accent": "#8B5CF6",
+    "default_language": "en",
+    "sections": [
+      "about",
+      "projects",
+      "architecture",
+      "skills",
+      "experience",
+      "education",
+      "certifications",
+      "contact"
+    ]
+  },
+  "projects": [
+    {
+      "id": "136bac6a-2e5a-5377-8703-29e2be2de3ae",
+      "title": "Competition Hub",
+      "title_fr": "Competition Hub",
+      "description": "A multi-tenant platform connecting organizations, applicants, and reviewers through secure competition workflows.",
+      "description_fr": "Une plateforme multi-tenant reliant organisations, candidats et évaluateurs grâce à des processus de compétition sécurisés.",
+      "published": true,
+      "sort_order": 0,
+      "data": {
+        "slug": "competition-hub",
+        "category": "Full-Stack",
+        "technologies": [
+          "Java",
+          "Spring Boot",
+          "Spring Security",
+          "React",
+          "TypeScript",
+          "PostgreSQL",
+          "Flyway",
+          "Docker",
+          "Tailwind CSS"
+        ],
+        "features": [
+          "Multi-organization architecture",
+          "Role-based access control",
+          "Competition application workflows",
+          "File uploads",
+          "Email verification",
+          "Notifications",
+          "JWT authentication",
+          "Refresh token management",
+          "PostgreSQL persistence"
+        ],
+        "features_fr": [
+          "Architecture multi-organisation",
+          "Contrôle d’accès par rôles",
+          "Gestion des candidatures",
+          "Téléversement de fichiers",
+          "Vérification des e-mails",
+          "Notifications",
+          "Authentification JWT",
+          "Gestion des jetons de rafraîchissement",
+          "Persistance PostgreSQL"
+        ],
+        "featured": true
+      }
+    },
+    {
+      "id": "86c15a50-4dd8-5458-9c4a-f3ecd5268962",
+      "title": "Distributed Banking System",
+      "title_fr": "Système bancaire distribué",
+      "description": "Independent services, resilient communication, and a modern banking architecture built with Spring Cloud.",
+      "description_fr": "Des services indépendants, une communication résiliente et une architecture bancaire moderne avec Spring Cloud.",
+      "published": true,
+      "sort_order": 1,
+      "data": {
+        "slug": "distributed-banking-system",
+        "category": "Microservices",
+        "technologies": [
+          "Java",
+          "Spring Boot",
+          "Spring Cloud",
+          "Eureka",
+          "OpenFeign",
+          "Resilience4j",
+          "Spring AI",
+          "Docker"
+        ],
+        "features": [
+          "Independent microservices",
+          "API Gateway",
+          "Service discovery",
+          "Centralized configuration",
+          "Inter-service communication",
+          "Fault tolerance",
+          "Banking and customer management",
+          "AI chatbot integration"
+        ],
+        "features_fr": [
+          "Microservices indépendants",
+          "Passerelle API",
+          "Découverte de services",
+          "Configuration centralisée",
+          "Communication interservices",
+          "Tolérance aux pannes",
+          "Gestion bancaire et clients",
+          "Intégration d’un chatbot IA"
+        ],
+        "featured": true
+      }
+    },
+    {
+      "id": "82bf8d00-09b9-5071-ac30-3ddab2b9c4d9",
+      "title": "SalamGym",
+      "title_fr": "SalamGym",
+      "description": "A full-stack platform for managing sports associations, members, trainers, and everyday gym operations.",
+      "description_fr": "Une plateforme pour gérer les associations sportives, les adhérents, les entraîneurs et les opérations quotidiennes.",
+      "published": true,
+      "sort_order": 2,
+      "data": {
+        "slug": "salamgym",
+        "category": "Full-Stack",
+        "technologies": ["Java", "Spring Boot", "Spring Security", "React", "MySQL", "WebSockets"],
+        "features": [
+          "Member management",
+          "Trainer management",
+          "Administrative dashboard",
+          "Secure REST APIs",
+          "Role-based authentication",
+          "Real-time communication and notifications"
+        ],
+        "features_fr": [
+          "Gestion des adhérents",
+          "Gestion des entraîneurs",
+          "Tableau de bord administratif",
+          "API REST sécurisées",
+          "Authentification par rôles",
+          "Communication et notifications en temps réel"
+        ],
+        "featured": true
+      }
+    },
+    {
+      "id": "af040d23-bbb0-5ccf-88c0-97bba8327a53",
+      "title": "Intelligent Banking Assistant",
+      "title_fr": "Assistant bancaire intelligent",
+      "description": "Exploring conversational banking through Spring AI, tool calling, and microservices integration.",
+      "description_fr": "Exploration de la banque conversationnelle avec Spring AI, l’appel d’outils et l’intégration aux microservices.",
+      "published": true,
+      "sort_order": 3,
+      "data": {
+        "slug": "intelligent-banking-assistant",
+        "category": "AI & Data",
+        "technologies": ["Java", "Spring AI", "MCP", "Ollama"],
+        "features": [
+          "LLM integration",
+          "Model Context Protocol",
+          "Tool calling",
+          "Conversation memory",
+          "Microservices integration",
+          "Ollama and Groq experimentation"
+        ],
+        "features_fr": [
+          "Intégration de LLM",
+          "Model Context Protocol",
+          "Appel d’outils",
+          "Mémoire conversationnelle",
+          "Intégration aux microservices",
+          "Expérimentation avec Ollama et Groq"
+        ],
+        "featured": false
+      }
+    },
+    {
+      "id": "9353c301-c411-5928-b671-adc7227ba987",
+      "title": "Multilingual Text Classification",
+      "title_fr": "Classification de textes multilingues",
+      "description": "A natural language processing application for Arabic, Moroccan Darija, and French text.",
+      "description_fr": "Une application de traitement automatique des langues pour l’arabe, la darija marocaine et le français.",
+      "published": true,
+      "sort_order": 4,
+      "data": {
+        "slug": "multilingual-text-classification",
+        "category": "AI & Data",
+        "technologies": ["Python", "Django", "React", "JavaScript", "NLP"],
+        "features": [
+          "Multilingual text processing",
+          "Arabic, Moroccan Darija and French support",
+          "NLP classification",
+          "Python backend and React frontend"
+        ],
+        "features_fr": [
+          "Traitement de textes multilingues",
+          "Prise en charge de l’arabe, de la darija et du français",
+          "Classification NLP",
+          "Backend Python et frontend React"
+        ],
+        "featured": false
+      }
+    },
+    {
+      "id": "0132146e-b211-55e7-9011-a52bb28bda22",
+      "title": "Event-Driven Microservices",
+      "title_fr": "Microservices événementiels",
+      "description": "Exploring asynchronous communication, event sourcing, and distributed system design with Kafka.",
+      "description_fr": "Exploration de la communication asynchrone, de l’event sourcing et des systèmes distribués avec Kafka.",
+      "published": true,
+      "sort_order": 5,
+      "data": {
+        "slug": "event-driven-microservices",
+        "category": "Microservices",
+        "technologies": ["Java", "Spring Boot", "Apache Kafka", "Axon Framework"],
+        "features": [
+          "Event producers and consumers",
+          "Topics and partitions",
+          "Consumer groups",
+          "Event-driven communication",
+          "CQRS and Event Sourcing experimentation",
+          "Axon Framework"
+        ],
+        "features_fr": [
+          "Producteurs et consommateurs d’événements",
+          "Topics et partitions",
+          "Groupes de consommateurs",
+          "Communication événementielle",
+          "Expérimentation CQRS et Event Sourcing",
+          "Axon Framework"
+        ],
+        "featured": false
+      }
+    }
+  ],
+  "skills": [
+    {
+      "id": "989a8ee4-0068-5dda-9e70-29e9ff506b08",
+      "title": "Java",
+      "title_fr": "Java",
+      "description": "",
+      "description_fr": "",
+      "published": true,
+      "sort_order": 0,
+      "data": {
+        "category": "Backend development",
+        "proficiency": "Core Expertise",
+        "icon": "code",
+        "featured": true
+      }
+    },
+    {
+      "id": "eeb199a1-fda0-5fa6-a6a5-59729b737d27",
+      "title": "Spring Boot",
+      "title_fr": "Spring Boot",
+      "description": "",
+      "description_fr": "",
+      "published": true,
+      "sort_order": 1,
+      "data": {
+        "category": "Backend development",
+        "proficiency": "Core Expertise",
+        "icon": "code",
+        "featured": true
+      }
+    },
+    {
+      "id": "82416705-e1de-5add-9eea-26a104659045",
+      "title": "Spring Framework",
+      "title_fr": "Spring Framework",
+      "description": "",
+      "description_fr": "",
+      "published": true,
+      "sort_order": 2,
+      "data": {
+        "category": "Backend development",
+        "proficiency": "Practical Experience",
+        "icon": "code",
+        "featured": false
+      }
+    },
+    {
+      "id": "d0848d96-6225-56db-bd61-8d9dc60d3803",
+      "title": "Spring Security",
+      "title_fr": "Spring Security",
+      "description": "",
+      "description_fr": "",
+      "published": true,
+      "sort_order": 3,
+      "data": {
+        "category": "Backend development",
+        "proficiency": "Core Expertise",
+        "icon": "code",
+        "featured": true
+      }
+    },
+    {
+      "id": "71a5822e-c37a-5da8-803c-be67d47d4919",
+      "title": "Spring Data JPA",
+      "title_fr": "Spring Data JPA",
+      "description": "",
+      "description_fr": "",
+      "published": true,
+      "sort_order": 4,
+      "data": {
+        "category": "Backend development",
+        "proficiency": "Practical Experience",
+        "icon": "code",
+        "featured": false
+      }
+    },
+    {
+      "id": "ab9a6bcd-3550-56b7-8b1f-1f10f866cfc1",
+      "title": "Hibernate",
+      "title_fr": "Hibernate",
+      "description": "",
+      "description_fr": "",
+      "published": true,
+      "sort_order": 5,
+      "data": {
+        "category": "Backend development",
+        "proficiency": "Practical Experience",
+        "icon": "code",
+        "featured": false
+      }
+    },
+    {
+      "id": "f95c8086-daca-5398-bd81-e193d4569a7d",
+      "title": "REST APIs",
+      "title_fr": "REST APIs",
+      "description": "",
+      "description_fr": "",
+      "published": true,
+      "sort_order": 6,
+      "data": {
+        "category": "Backend development",
+        "proficiency": "Core Expertise",
+        "icon": "code",
+        "featured": true
+      }
+    },
+    {
+      "id": "ca098182-d1ec-56f5-a0af-128ce108cb81",
+      "title": "GraphQL",
+      "title_fr": "GraphQL",
+      "description": "",
+      "description_fr": "",
+      "published": true,
+      "sort_order": 7,
+      "data": {
+        "category": "Backend development",
+        "proficiency": "Practical Experience",
+        "icon": "code",
+        "featured": false
+      }
+    },
+    {
+      "id": "62dc25ef-dea5-5858-80dc-bcaaa860bc7a",
+      "title": "JWT",
+      "title_fr": "JWT",
+      "description": "",
+      "description_fr": "",
+      "published": true,
+      "sort_order": 8,
+      "data": {
+        "category": "Backend development",
+        "proficiency": "Practical Experience",
+        "icon": "code",
+        "featured": false
+      }
+    },
+    {
+      "id": "9e36ca16-4746-5455-8a4d-79074fe1e03d",
+      "title": "Maven",
+      "title_fr": "Maven",
+      "description": "",
+      "description_fr": "",
+      "published": true,
+      "sort_order": 9,
+      "data": {
+        "category": "Backend development",
+        "proficiency": "Practical Experience",
+        "icon": "code",
+        "featured": false
+      }
+    },
+    {
+      "id": "9954f196-8ab2-5373-bc01-4bfb965021ee",
+      "title": "Python",
+      "title_fr": "Python",
+      "description": "",
+      "description_fr": "",
+      "published": true,
+      "sort_order": 10,
+      "data": {
+        "category": "Backend development",
+        "proficiency": "Practical Experience",
+        "icon": "code",
+        "featured": false
+      }
+    },
+    {
+      "id": "ee3e982a-0a56-5164-a6ce-8f7b71c115e8",
+      "title": "Django",
+      "title_fr": "Django",
+      "description": "",
+      "description_fr": "",
+      "published": true,
+      "sort_order": 11,
+      "data": {
+        "category": "Backend development",
+        "proficiency": "Practical Experience",
+        "icon": "code",
+        "featured": false
+      }
+    },
+    {
+      "id": "d812d17f-236b-5a62-aa11-7056006bfd1b",
+      "title": "Spring Cloud",
+      "title_fr": "Spring Cloud",
+      "description": "",
+      "description_fr": "",
+      "published": true,
+      "sort_order": 0,
+      "data": {
+        "category": "Microservices & distributed systems",
+        "proficiency": "Practical Experience",
+        "icon": "code",
+        "featured": false
+      }
+    },
+    {
+      "id": "11bf1ba3-f3a2-58d6-8d88-291efade5776",
+      "title": "Eureka Discovery Server",
+      "title_fr": "Eureka Discovery Server",
+      "description": "",
+      "description_fr": "",
+      "published": true,
+      "sort_order": 1,
+      "data": {
+        "category": "Microservices & distributed systems",
+        "proficiency": "Practical Experience",
+        "icon": "code",
+        "featured": false
+      }
+    },
+    {
+      "id": "0c64500a-06ce-5ea4-a6e3-b0a7069d8a64",
+      "title": "Spring Cloud Gateway",
+      "title_fr": "Spring Cloud Gateway",
+      "description": "",
+      "description_fr": "",
+      "published": true,
+      "sort_order": 2,
+      "data": {
+        "category": "Microservices & distributed systems",
+        "proficiency": "Practical Experience",
+        "icon": "code",
+        "featured": false
+      }
+    },
+    {
+      "id": "0b8da2d3-4f73-51b0-b901-2e56198f49dd",
+      "title": "Spring Cloud Config",
+      "title_fr": "Spring Cloud Config",
+      "description": "",
+      "description_fr": "",
+      "published": true,
+      "sort_order": 3,
+      "data": {
+        "category": "Microservices & distributed systems",
+        "proficiency": "Practical Experience",
+        "icon": "code",
+        "featured": false
+      }
+    },
+    {
+      "id": "eff8449d-e736-5f1d-b4d1-ec20720a6278",
+      "title": "OpenFeign",
+      "title_fr": "OpenFeign",
+      "description": "",
+      "description_fr": "",
+      "published": true,
+      "sort_order": 4,
+      "data": {
+        "category": "Microservices & distributed systems",
+        "proficiency": "Practical Experience",
+        "icon": "code",
+        "featured": false
+      }
+    },
+    {
+      "id": "0f19ebda-f846-5d54-bf40-a0eb857a4e6b",
+      "title": "Resilience4j",
+      "title_fr": "Resilience4j",
+      "description": "",
+      "description_fr": "",
+      "published": true,
+      "sort_order": 5,
+      "data": {
+        "category": "Microservices & distributed systems",
+        "proficiency": "Practical Experience",
+        "icon": "code",
+        "featured": false
+      }
+    },
+    {
+      "id": "adccccc2-2eb1-50f3-ac97-959679d21459",
+      "title": "Apache Kafka",
+      "title_fr": "Apache Kafka",
+      "description": "",
+      "description_fr": "",
+      "published": true,
+      "sort_order": 6,
+      "data": {
+        "category": "Microservices & distributed systems",
+        "proficiency": "Practical Experience",
+        "icon": "code",
+        "featured": false
+      }
+    },
+    {
+      "id": "a8d5b38d-311c-5cd3-b7a3-19b62596de35",
+      "title": "Event-driven architecture",
+      "title_fr": "Event-driven architecture",
+      "description": "",
+      "description_fr": "",
+      "published": true,
+      "sort_order": 7,
+      "data": {
+        "category": "Microservices & distributed systems",
+        "proficiency": "Practical Experience",
+        "icon": "code",
+        "featured": false
+      }
+    },
+    {
+      "id": "670d22dc-b6f9-56cc-af39-e0c5f01e518d",
+      "title": "Event Sourcing",
+      "title_fr": "Event Sourcing",
+      "description": "",
+      "description_fr": "",
+      "published": true,
+      "sort_order": 8,
+      "data": {
+        "category": "Microservices & distributed systems",
+        "proficiency": "Practical Experience",
+        "icon": "code",
+        "featured": false
+      }
+    },
+    {
+      "id": "cd8c1cf5-769e-5d7f-834e-be3b8f523cb8",
+      "title": "CQRS",
+      "title_fr": "CQRS",
+      "description": "",
+      "description_fr": "",
+      "published": true,
+      "sort_order": 9,
+      "data": {
+        "category": "Microservices & distributed systems",
+        "proficiency": "Practical Experience",
+        "icon": "code",
+        "featured": false
+      }
+    },
+    {
+      "id": "7b2c05b7-df78-5f65-a4ce-35c5206fd585",
+      "title": "Axon Framework",
+      "title_fr": "Axon Framework",
+      "description": "",
+      "description_fr": "",
+      "published": true,
+      "sort_order": 10,
+      "data": {
+        "category": "Microservices & distributed systems",
+        "proficiency": "Practical Experience",
+        "icon": "code",
+        "featured": false
+      }
+    },
+    {
+      "id": "7b4c6c45-6da6-553c-abd5-d8c0334baf81",
+      "title": "Distributed systems",
+      "title_fr": "Distributed systems",
+      "description": "",
+      "description_fr": "",
+      "published": true,
+      "sort_order": 11,
+      "data": {
+        "category": "Microservices & distributed systems",
+        "proficiency": "Practical Experience",
+        "icon": "code",
+        "featured": false
+      }
+    },
+    {
+      "id": "e4cbace4-44d0-5093-844b-f8009c5ab8c5",
+      "title": "React",
+      "title_fr": "React",
+      "description": "",
+      "description_fr": "",
+      "published": true,
+      "sort_order": 0,
+      "data": {
+        "category": "Frontend development",
+        "proficiency": "Core Expertise",
+        "icon": "code",
+        "featured": true
+      }
+    },
+    {
+      "id": "72f98bb2-72ec-579f-851f-d74f4e600989",
+      "title": "TypeScript",
+      "title_fr": "TypeScript",
+      "description": "",
+      "description_fr": "",
+      "published": true,
+      "sort_order": 1,
+      "data": {
+        "category": "Frontend development",
+        "proficiency": "Core Expertise",
+        "icon": "code",
+        "featured": true
+      }
+    },
+    {
+      "id": "11721d3a-0dcd-540c-9dae-285a4414b24c",
+      "title": "JavaScript",
+      "title_fr": "JavaScript",
+      "description": "",
+      "description_fr": "",
+      "published": true,
+      "sort_order": 2,
+      "data": {
+        "category": "Frontend development",
+        "proficiency": "Practical Experience",
+        "icon": "code",
+        "featured": false
+      }
+    },
+    {
+      "id": "2411f16a-b9af-5ce0-918d-20507cbc40f8",
+      "title": "HTML5",
+      "title_fr": "HTML5",
+      "description": "",
+      "description_fr": "",
+      "published": true,
+      "sort_order": 3,
+      "data": {
+        "category": "Frontend development",
+        "proficiency": "Practical Experience",
+        "icon": "code",
+        "featured": false
+      }
+    },
+    {
+      "id": "b59e84bc-1d0b-5bca-ab93-95386b4e7ca3",
+      "title": "CSS3",
+      "title_fr": "CSS3",
+      "description": "",
+      "description_fr": "",
+      "published": true,
+      "sort_order": 4,
+      "data": {
+        "category": "Frontend development",
+        "proficiency": "Practical Experience",
+        "icon": "code",
+        "featured": false
+      }
+    },
+    {
+      "id": "22a28529-7d28-58d9-b689-f7b13656d684",
+      "title": "Tailwind CSS",
+      "title_fr": "Tailwind CSS",
+      "description": "",
+      "description_fr": "",
+      "published": true,
+      "sort_order": 5,
+      "data": {
+        "category": "Frontend development",
+        "proficiency": "Practical Experience",
+        "icon": "code",
+        "featured": false
+      }
+    },
+    {
+      "id": "485af137-da07-54fb-b308-7bc3469b0596",
+      "title": "PostgreSQL",
+      "title_fr": "PostgreSQL",
+      "description": "",
+      "description_fr": "",
+      "published": true,
+      "sort_order": 0,
+      "data": {
+        "category": "Databases",
+        "proficiency": "Core Expertise",
+        "icon": "code",
+        "featured": true
+      }
+    },
+    {
+      "id": "fa263a0c-aa72-5a89-94cf-9b892abad070",
+      "title": "MySQL",
+      "title_fr": "MySQL",
+      "description": "",
+      "description_fr": "",
+      "published": true,
+      "sort_order": 1,
+      "data": {
+        "category": "Databases",
+        "proficiency": "Core Expertise",
+        "icon": "code",
+        "featured": true
+      }
+    },
+    {
+      "id": "b1a65a69-a309-5449-b6aa-04524661fdc4",
+      "title": "Oracle Database",
+      "title_fr": "Oracle Database",
+      "description": "",
+      "description_fr": "",
+      "published": true,
+      "sort_order": 2,
+      "data": {
+        "category": "Databases",
+        "proficiency": "Practical Experience",
+        "icon": "code",
+        "featured": false
+      }
+    },
+    {
+      "id": "7234d30b-315c-57a5-9d16-eec0d52a4287",
+      "title": "H2 Database",
+      "title_fr": "H2 Database",
+      "description": "",
+      "description_fr": "",
+      "published": true,
+      "sort_order": 3,
+      "data": {
+        "category": "Databases",
+        "proficiency": "Practical Experience",
+        "icon": "code",
+        "featured": false
+      }
+    },
+    {
+      "id": "82765711-d3ed-5061-bfb2-73cb4cffbf7a",
+      "title": "SQL",
+      "title_fr": "SQL",
+      "description": "",
+      "description_fr": "",
+      "published": true,
+      "sort_order": 4,
+      "data": {
+        "category": "Databases",
+        "proficiency": "Practical Experience",
+        "icon": "code",
+        "featured": false
+      }
+    },
+    {
+      "id": "c7399a1b-f76c-5c6c-bdae-bd7325392aea",
+      "title": "PL/SQL",
+      "title_fr": "PL/SQL",
+      "description": "",
+      "description_fr": "",
+      "published": true,
+      "sort_order": 5,
+      "data": {
+        "category": "Databases",
+        "proficiency": "Practical Experience",
+        "icon": "code",
+        "featured": false
+      }
+    },
+    {
+      "id": "39dcf43a-f28b-5921-8be3-71f5c218f992",
+      "title": "Flyway",
+      "title_fr": "Flyway",
+      "description": "",
+      "description_fr": "",
+      "published": true,
+      "sort_order": 6,
+      "data": {
+        "category": "Databases",
+        "proficiency": "Practical Experience",
+        "icon": "code",
+        "featured": false
+      }
+    },
+    {
+      "id": "15eba1f7-7935-5082-8893-78283490f025",
+      "title": "Docker",
+      "title_fr": "Docker",
+      "description": "",
+      "description_fr": "",
+      "published": true,
+      "sort_order": 0,
+      "data": {
+        "category": "Cloud & DevOps",
+        "proficiency": "Core Expertise",
+        "icon": "code",
+        "featured": true
+      }
+    },
+    {
+      "id": "464778d2-8833-5891-8fdb-450833231bbe",
+      "title": "Docker Compose",
+      "title_fr": "Docker Compose",
+      "description": "",
+      "description_fr": "",
+      "published": true,
+      "sort_order": 1,
+      "data": {
+        "category": "Cloud & DevOps",
+        "proficiency": "Practical Experience",
+        "icon": "code",
+        "featured": false
+      }
+    },
+    {
+      "id": "6094fe22-aec8-536d-9a03-d074bdf6d5d4",
+      "title": "Git",
+      "title_fr": "Git",
+      "description": "",
+      "description_fr": "",
+      "published": true,
+      "sort_order": 2,
+      "data": {
+        "category": "Cloud & DevOps",
+        "proficiency": "Core Expertise",
+        "icon": "code",
+        "featured": true
+      }
+    },
+    {
+      "id": "9b4b78f3-54c4-504a-baa5-afd5f818ce4b",
+      "title": "GitHub",
+      "title_fr": "GitHub",
+      "description": "",
+      "description_fr": "",
+      "published": true,
+      "sort_order": 3,
+      "data": {
+        "category": "Cloud & DevOps",
+        "proficiency": "Practical Experience",
+        "icon": "code",
+        "featured": false
+      }
+    },
+    {
+      "id": "cd33d84e-1f89-59d5-9489-ead6a633d49f",
+      "title": "Linux",
+      "title_fr": "Linux",
+      "description": "",
+      "description_fr": "",
+      "published": true,
+      "sort_order": 4,
+      "data": {
+        "category": "Cloud & DevOps",
+        "proficiency": "Practical Experience",
+        "icon": "code",
+        "featured": false
+      }
+    },
+    {
+      "id": "47505ef8-f0f6-5313-af4e-372a4069b8c0",
+      "title": "AWS EC2",
+      "title_fr": "AWS EC2",
+      "description": "",
+      "description_fr": "",
+      "published": true,
+      "sort_order": 5,
+      "data": {
+        "category": "Cloud & DevOps",
+        "proficiency": "Currently Exploring",
+        "icon": "code",
+        "featured": false
+      }
+    },
+    {
+      "id": "fe2aa4b9-5034-58e5-9712-51b9a28207dd",
+      "title": "AWS ECS",
+      "title_fr": "AWS ECS",
+      "description": "",
+      "description_fr": "",
+      "published": true,
+      "sort_order": 6,
+      "data": {
+        "category": "Cloud & DevOps",
+        "proficiency": "Currently Exploring",
+        "icon": "code",
+        "featured": false
+      }
+    },
+    {
+      "id": "97aa902b-3a9f-5d86-9132-2a26205e63ae",
+      "title": "AWS ECR",
+      "title_fr": "AWS ECR",
+      "description": "",
+      "description_fr": "",
+      "published": true,
+      "sort_order": 7,
+      "data": {
+        "category": "Cloud & DevOps",
+        "proficiency": "Currently Exploring",
+        "icon": "code",
+        "featured": false
+      }
+    },
+    {
+      "id": "8f26f750-53f2-544a-a5ae-98178ad9a462",
+      "title": "AWS S3",
+      "title_fr": "AWS S3",
+      "description": "",
+      "description_fr": "",
+      "published": true,
+      "sort_order": 8,
+      "data": {
+        "category": "Cloud & DevOps",
+        "proficiency": "Currently Exploring",
+        "icon": "code",
+        "featured": false
+      }
+    },
+    {
+      "id": "3cb1090a-5b34-51c4-b8dc-f9b9a87183ad",
+      "title": "AWS IAM",
+      "title_fr": "AWS IAM",
+      "description": "",
+      "description_fr": "",
+      "published": true,
+      "sort_order": 9,
+      "data": {
+        "category": "Cloud & DevOps",
+        "proficiency": "Currently Exploring",
+        "icon": "code",
+        "featured": false
+      }
+    },
+    {
+      "id": "6db08bb2-1ab2-5d46-a452-c67103f088a5",
+      "title": "AWS VPC",
+      "title_fr": "AWS VPC",
+      "description": "",
+      "description_fr": "",
+      "published": true,
+      "sort_order": 10,
+      "data": {
+        "category": "Cloud & DevOps",
+        "proficiency": "Currently Exploring",
+        "icon": "code",
+        "featured": false
+      }
+    },
+    {
+      "id": "ccc1098c-24b7-5aca-944e-de9c2818b011",
+      "title": "AWS CloudWatch",
+      "title_fr": "AWS CloudWatch",
+      "description": "",
+      "description_fr": "",
+      "published": true,
+      "sort_order": 11,
+      "data": {
+        "category": "Cloud & DevOps",
+        "proficiency": "Currently Exploring",
+        "icon": "code",
+        "featured": false
+      }
+    },
+    {
+      "id": "15138aa6-cea5-564d-96fd-f73695412788",
+      "title": "CI/CD fundamentals",
+      "title_fr": "CI/CD fundamentals",
+      "description": "",
+      "description_fr": "",
+      "published": true,
+      "sort_order": 12,
+      "data": {
+        "category": "Cloud & DevOps",
+        "proficiency": "Practical Experience",
+        "icon": "code",
+        "featured": false
+      }
+    },
+    {
+      "id": "dfbcd7f1-c5a1-5f8e-8ebb-199db6de76e0",
+      "title": "Spring AI",
+      "title_fr": "Spring AI",
+      "description": "",
+      "description_fr": "",
+      "published": true,
+      "sort_order": 0,
+      "data": {
+        "category": "Artificial intelligence",
+        "proficiency": "Currently Exploring",
+        "icon": "code",
+        "featured": false
+      }
+    },
+    {
+      "id": "3e599e1c-d39a-510c-b0e4-26ce5a01e5bc",
+      "title": "Model Context Protocol",
+      "title_fr": "Model Context Protocol",
+      "description": "",
+      "description_fr": "",
+      "published": true,
+      "sort_order": 1,
+      "data": {
+        "category": "Artificial intelligence",
+        "proficiency": "Currently Exploring",
+        "icon": "code",
+        "featured": false
+      }
+    },
+    {
+      "id": "3c27832b-b0e9-5b95-a91e-af442ad9a229",
+      "title": "Ollama",
+      "title_fr": "Ollama",
+      "description": "",
+      "description_fr": "",
+      "published": true,
+      "sort_order": 2,
+      "data": {
+        "category": "Artificial intelligence",
+        "proficiency": "Currently Exploring",
+        "icon": "code",
+        "featured": false
+      }
+    },
+    {
+      "id": "8edfa56c-e630-5b05-bf98-ccf7d9494ada",
+      "title": "LLM integration",
+      "title_fr": "LLM integration",
+      "description": "",
+      "description_fr": "",
+      "published": true,
+      "sort_order": 3,
+      "data": {
+        "category": "Artificial intelligence",
+        "proficiency": "Currently Exploring",
+        "icon": "code",
+        "featured": false
+      }
+    },
+    {
+      "id": "05da0ff9-ea50-5a97-9e0e-fe2689bed64a",
+      "title": "Natural Language Processing",
+      "title_fr": "Natural Language Processing",
+      "description": "",
+      "description_fr": "",
+      "published": true,
+      "sort_order": 4,
+      "data": {
+        "category": "Artificial intelligence",
+        "proficiency": "Currently Exploring",
+        "icon": "code",
+        "featured": false
+      }
+    },
+    {
+      "id": "c329fcea-34ce-5b96-9eb1-874b81847ea8",
+      "title": "SOLID principles",
+      "title_fr": "SOLID principles",
+      "description": "",
+      "description_fr": "",
+      "published": true,
+      "sort_order": 0,
+      "data": {
+        "category": "Software engineering",
+        "proficiency": "Practical Experience",
+        "icon": "code",
+        "featured": false
+      }
+    },
+    {
+      "id": "1c99ccca-db77-5196-b6ab-afd61fb67c2f",
+      "title": "Design patterns",
+      "title_fr": "Design patterns",
+      "description": "",
+      "description_fr": "",
+      "published": true,
+      "sort_order": 1,
+      "data": {
+        "category": "Software engineering",
+        "proficiency": "Practical Experience",
+        "icon": "code",
+        "featured": false
+      }
+    },
+    {
+      "id": "87242e7d-c64f-55ae-b352-7ee37803a092",
+      "title": "Object-oriented programming",
+      "title_fr": "Object-oriented programming",
+      "description": "",
+      "description_fr": "",
+      "published": true,
+      "sort_order": 2,
+      "data": {
+        "category": "Software engineering",
+        "proficiency": "Practical Experience",
+        "icon": "code",
+        "featured": false
+      }
+    },
+    {
+      "id": "6dc5c0eb-8380-577c-b1f8-add250eaed55",
+      "title": "UML",
+      "title_fr": "UML",
+      "description": "",
+      "description_fr": "",
+      "published": true,
+      "sort_order": 3,
+      "data": {
+        "category": "Software engineering",
+        "proficiency": "Practical Experience",
+        "icon": "code",
+        "featured": false
+      }
+    },
+    {
+      "id": "4ed14531-9715-55e2-891f-8883bc4d3af3",
+      "title": "JUnit",
+      "title_fr": "JUnit",
+      "description": "",
+      "description_fr": "",
+      "published": true,
+      "sort_order": 4,
+      "data": {
+        "category": "Software engineering",
+        "proficiency": "Practical Experience",
+        "icon": "code",
+        "featured": false
+      }
+    },
+    {
+      "id": "d43c2005-dfa8-53aa-9529-9d5856a81e77",
+      "title": "Mockito",
+      "title_fr": "Mockito",
+      "description": "",
+      "description_fr": "",
+      "published": true,
+      "sort_order": 5,
+      "data": {
+        "category": "Software engineering",
+        "proficiency": "Practical Experience",
+        "icon": "code",
+        "featured": false
+      }
+    },
+    {
+      "id": "853ac9e6-8caa-55f9-b9a3-4e795e400e7a",
+      "title": "Unit testing",
+      "title_fr": "Unit testing",
+      "description": "",
+      "description_fr": "",
+      "published": true,
+      "sort_order": 6,
+      "data": {
+        "category": "Software engineering",
+        "proficiency": "Practical Experience",
+        "icon": "code",
+        "featured": false
+      }
+    },
+    {
+      "id": "0132ca6c-98e9-53ac-aa46-875231fb3a3f",
+      "title": "Test-driven development",
+      "title_fr": "Test-driven development",
+      "description": "",
+      "description_fr": "",
+      "published": true,
+      "sort_order": 7,
+      "data": {
+        "category": "Software engineering",
+        "proficiency": "Practical Experience",
+        "icon": "code",
+        "featured": false
+      }
+    },
+    {
+      "id": "26603962-731e-5eff-968b-58d957776e7d",
+      "title": "Clean architecture principles",
+      "title_fr": "Clean architecture principles",
+      "description": "",
+      "description_fr": "",
+      "published": true,
+      "sort_order": 8,
+      "data": {
+        "category": "Software engineering",
+        "proficiency": "Practical Experience",
+        "icon": "code",
+        "featured": false
+      }
+    },
+    {
+      "id": "2cad2584-5f7a-5d6f-b8b3-aeeaff8fe336",
+      "title": "Agile development",
+      "title_fr": "Agile development",
+      "description": "",
+      "description_fr": "",
+      "published": true,
+      "sort_order": 9,
+      "data": {
+        "category": "Software engineering",
+        "proficiency": "Practical Experience",
+        "icon": "code",
+        "featured": false
+      }
+    }
+  ],
+  "experiences": [
+    {
+      "id": "2a520120-23d0-503f-958d-f6219803e2b1",
+      "title": "Full-Stack Software Engineering Intern",
+      "title_fr": "Stagiaire en génie logiciel full-stack",
+      "description": "Development of a multi-organization sports competition management platform. Secure backend services and REST APIs, competition applications, participants and organizational workflows. Authentication, role-based authorization, notifications, scheduling, and a responsive frontend.",
+      "description_fr": "Développement d’une plateforme de gestion de compétitions sportives multi-organisation. Services backend et API REST sécurisés, gestion des candidatures et participants, authentification, autorisation par rôles, notifications, planification et frontend responsive.",
+      "published": true,
+      "sort_order": 0,
+      "data": {
+        "organization": "Association Salam de Taekwondo et Sports",
+        "start": "2026-07",
+        "end": "2026-09",
+        "project": "Competition Hub",
+        "technologies": [
+          "Java",
+          "Spring Boot",
+          "Spring Security",
+          "JWT",
+          "PostgreSQL",
+          "React",
+          "TypeScript",
+          "Tailwind CSS"
+        ]
+      }
+    },
+    {
+      "id": "01ea2c76-956b-5393-8a81-d34d3971ecbc",
+      "title": "Full-Stack Developer Intern",
+      "title_fr": "Stagiaire développeur full-stack",
+      "description": "Development of a sports association and gym management application. Backend business logic, REST APIs, member and trainer management, administrative operations, authentication, authorization, and a responsive interface.",
+      "description_fr": "Développement d’une application de gestion d’association sportive et de salle de sport. Logique métier backend, API REST, gestion des adhérents et entraîneurs, opérations administratives, authentification, autorisation et interface responsive.",
+      "published": true,
+      "sort_order": 1,
+      "data": {
+        "organization": "Association Salam de Taekwondo et Sports",
+        "start": "2025-07",
+        "end": "2025-09",
+        "project": "SalamGym",
+        "technologies": ["Java", "Spring Boot", "Spring Security", "MySQL", "React", "WebSockets"]
+      }
+    },
+    {
+      "id": "61033507-9f35-5292-a706-0e8303a651c0",
+      "title": "Software Development Intern",
+      "title_fr": "Stagiaire en développement logiciel",
+      "description": "Two-month internship developing a full-stack multilingual text classification application. Processing Arabic, Moroccan Darija and French textual data with NLP techniques, integrating a Python backend with a modern frontend.",
+      "description_fr": "Stage de deux mois consacré à une application full-stack de classification multilingue. Traitement de textes en arabe, darija marocaine et français avec des techniques NLP et intégration d’un backend Python.",
+      "published": true,
+      "sort_order": 2,
+      "data": {
+        "organization": "Haut-Commissariat au Plan (HCP) — Béni Mellal",
+        "start": "2024",
+        "end": "",
+        "project": "Multilingual Text Classification",
+        "technologies": ["Python", "Django", "NLP", "React", "JavaScript"]
+      }
+    }
+  ],
+  "education": [
+    {
+      "id": "fecd2f29-36f4-5314-a3f3-d1d79583d66e",
+      "title": "Engineering Degree — GLSID",
+      "title_fr": "Diplôme d’ingénieur — GLSID",
+      "description": "Software Engineering and Distributed Information Systems. Expected graduation: 2027.",
+      "description_fr": "Génie du Logiciel et des Systèmes Informatiques Distribués. Diplôme prévu en 2027.",
+      "published": true,
+      "sort_order": 0,
+      "data": {
+        "organization": "ENSET Mohammedia",
+        "institution": "Université Hassan II de Casablanca",
+        "start": "2024",
+        "end": "2027"
+      }
+    },
+    {
+      "id": "6ae71d07-018f-59ec-a910-fee334019d4e",
+      "title": "DUT — Business Intelligence & Statistics",
+      "title_fr": "DUT — Informatique Décisionnelle et Statistiques",
+      "description": "Business Intelligence and Statistics.",
+      "description_fr": "Informatique Décisionnelle et Statistiques.",
+      "published": true,
+      "sort_order": 1,
+      "data": {
+        "organization": "École Supérieure de Technologie — Fkih Ben Salah",
+        "institution": "Université Sultan Moulay Slimane",
+        "start": "2022",
+        "end": "2024"
+      }
+    }
+  ],
+  "certifications": [],
+  "resumes": [],
+  "social_links": [],
+  "project_categories": [
+    {
+      "id": "c8597fd8-37b6-51fa-8a0f-1cd0b27c48f2",
+      "title": "Full-Stack",
+      "title_fr": "Full-Stack",
+      "description": "",
+      "description_fr": "",
+      "published": true,
+      "sort_order": 0,
+      "data": {}
+    },
+    {
+      "id": "ca65e309-015d-5d4a-8a69-63228da57730",
+      "title": "Microservices",
+      "title_fr": "Microservices",
+      "description": "",
+      "description_fr": "",
+      "published": true,
+      "sort_order": 0,
+      "data": {}
+    },
+    {
+      "id": "fae1e295-805e-5336-9e25-fe3a431c65ba",
+      "title": "AI & Data",
+      "title_fr": "AI & Data",
+      "description": "",
+      "description_fr": "",
+      "published": true,
+      "sort_order": 0,
+      "data": {}
+    }
+  ],
+  "skill_categories": [
+    {
+      "id": "bfb2cc0e-31d3-5092-b3ec-8521b5f49e28",
+      "title": "Backend development",
+      "title_fr": "Développement backend",
+      "description": "",
+      "description_fr": "",
+      "published": true,
+      "sort_order": 0,
+      "data": {}
+    },
+    {
+      "id": "00a20876-ffc8-5762-bc69-e87b6ec79738",
+      "title": "Microservices & distributed systems",
+      "title_fr": "Microservices et systèmes distribués",
+      "description": "",
+      "description_fr": "",
+      "published": true,
+      "sort_order": 1,
+      "data": {}
+    },
+    {
+      "id": "11d3346a-ae5b-575d-ba58-59ba32795a3c",
+      "title": "Frontend development",
+      "title_fr": "Développement frontend",
+      "description": "",
+      "description_fr": "",
+      "published": true,
+      "sort_order": 2,
+      "data": {}
+    },
+    {
+      "id": "ca2af8f6-020f-5b55-9da8-0ee65a7048ad",
+      "title": "Databases",
+      "title_fr": "Bases de données",
+      "description": "",
+      "description_fr": "",
+      "published": true,
+      "sort_order": 3,
+      "data": {}
+    },
+    {
+      "id": "acae5610-47d1-5318-b24a-d3269397c777",
+      "title": "Cloud & DevOps",
+      "title_fr": "Cloud et DevOps",
+      "description": "",
+      "description_fr": "",
+      "published": true,
+      "sort_order": 4,
+      "data": {}
+    },
+    {
+      "id": "7e02f2ba-038e-592d-b1d8-105b98ffca68",
+      "title": "Artificial intelligence",
+      "title_fr": "Intelligence artificielle",
+      "description": "",
+      "description_fr": "",
+      "published": true,
+      "sort_order": 5,
+      "data": {}
+    },
+    {
+      "id": "eda48796-6029-5561-b114-ff904caf2df8",
+      "title": "Software engineering",
+      "title_fr": "Génie logiciel",
+      "description": "",
+      "description_fr": "",
+      "published": true,
+      "sort_order": 6,
+      "data": {}
+    }
+  ],
+  "technologies": [
+    {
+      "id": "989a8ee4-0068-5dda-9e70-29e9ff506b08",
+      "title": "Java",
+      "title_fr": "Java",
+      "description": "",
+      "description_fr": "",
+      "published": true,
+      "sort_order": 0,
+      "data": {}
+    },
+    {
+      "id": "eeb199a1-fda0-5fa6-a6a5-59729b737d27",
+      "title": "Spring Boot",
+      "title_fr": "Spring Boot",
+      "description": "",
+      "description_fr": "",
+      "published": true,
+      "sort_order": 0,
+      "data": {}
+    },
+    {
+      "id": "82416705-e1de-5add-9eea-26a104659045",
+      "title": "Spring Framework",
+      "title_fr": "Spring Framework",
+      "description": "",
+      "description_fr": "",
+      "published": true,
+      "sort_order": 0,
+      "data": {}
+    },
+    {
+      "id": "d0848d96-6225-56db-bd61-8d9dc60d3803",
+      "title": "Spring Security",
+      "title_fr": "Spring Security",
+      "description": "",
+      "description_fr": "",
+      "published": true,
+      "sort_order": 0,
+      "data": {}
+    },
+    {
+      "id": "71a5822e-c37a-5da8-803c-be67d47d4919",
+      "title": "Spring Data JPA",
+      "title_fr": "Spring Data JPA",
+      "description": "",
+      "description_fr": "",
+      "published": true,
+      "sort_order": 0,
+      "data": {}
+    },
+    {
+      "id": "ab9a6bcd-3550-56b7-8b1f-1f10f866cfc1",
+      "title": "Hibernate",
+      "title_fr": "Hibernate",
+      "description": "",
+      "description_fr": "",
+      "published": true,
+      "sort_order": 0,
+      "data": {}
+    },
+    {
+      "id": "f95c8086-daca-5398-bd81-e193d4569a7d",
+      "title": "REST APIs",
+      "title_fr": "REST APIs",
+      "description": "",
+      "description_fr": "",
+      "published": true,
+      "sort_order": 0,
+      "data": {}
+    },
+    {
+      "id": "ca098182-d1ec-56f5-a0af-128ce108cb81",
+      "title": "GraphQL",
+      "title_fr": "GraphQL",
+      "description": "",
+      "description_fr": "",
+      "published": true,
+      "sort_order": 0,
+      "data": {}
+    },
+    {
+      "id": "62dc25ef-dea5-5858-80dc-bcaaa860bc7a",
+      "title": "JWT",
+      "title_fr": "JWT",
+      "description": "",
+      "description_fr": "",
+      "published": true,
+      "sort_order": 0,
+      "data": {}
+    },
+    {
+      "id": "9e36ca16-4746-5455-8a4d-79074fe1e03d",
+      "title": "Maven",
+      "title_fr": "Maven",
+      "description": "",
+      "description_fr": "",
+      "published": true,
+      "sort_order": 0,
+      "data": {}
+    },
+    {
+      "id": "9954f196-8ab2-5373-bc01-4bfb965021ee",
+      "title": "Python",
+      "title_fr": "Python",
+      "description": "",
+      "description_fr": "",
+      "published": true,
+      "sort_order": 0,
+      "data": {}
+    },
+    {
+      "id": "ee3e982a-0a56-5164-a6ce-8f7b71c115e8",
+      "title": "Django",
+      "title_fr": "Django",
+      "description": "",
+      "description_fr": "",
+      "published": true,
+      "sort_order": 0,
+      "data": {}
+    },
+    {
+      "id": "d812d17f-236b-5a62-aa11-7056006bfd1b",
+      "title": "Spring Cloud",
+      "title_fr": "Spring Cloud",
+      "description": "",
+      "description_fr": "",
+      "published": true,
+      "sort_order": 0,
+      "data": {}
+    },
+    {
+      "id": "11bf1ba3-f3a2-58d6-8d88-291efade5776",
+      "title": "Eureka Discovery Server",
+      "title_fr": "Eureka Discovery Server",
+      "description": "",
+      "description_fr": "",
+      "published": true,
+      "sort_order": 0,
+      "data": {}
+    },
+    {
+      "id": "0c64500a-06ce-5ea4-a6e3-b0a7069d8a64",
+      "title": "Spring Cloud Gateway",
+      "title_fr": "Spring Cloud Gateway",
+      "description": "",
+      "description_fr": "",
+      "published": true,
+      "sort_order": 0,
+      "data": {}
+    },
+    {
+      "id": "0b8da2d3-4f73-51b0-b901-2e56198f49dd",
+      "title": "Spring Cloud Config",
+      "title_fr": "Spring Cloud Config",
+      "description": "",
+      "description_fr": "",
+      "published": true,
+      "sort_order": 0,
+      "data": {}
+    },
+    {
+      "id": "eff8449d-e736-5f1d-b4d1-ec20720a6278",
+      "title": "OpenFeign",
+      "title_fr": "OpenFeign",
+      "description": "",
+      "description_fr": "",
+      "published": true,
+      "sort_order": 0,
+      "data": {}
+    },
+    {
+      "id": "0f19ebda-f846-5d54-bf40-a0eb857a4e6b",
+      "title": "Resilience4j",
+      "title_fr": "Resilience4j",
+      "description": "",
+      "description_fr": "",
+      "published": true,
+      "sort_order": 0,
+      "data": {}
+    },
+    {
+      "id": "adccccc2-2eb1-50f3-ac97-959679d21459",
+      "title": "Apache Kafka",
+      "title_fr": "Apache Kafka",
+      "description": "",
+      "description_fr": "",
+      "published": true,
+      "sort_order": 0,
+      "data": {}
+    },
+    {
+      "id": "a8d5b38d-311c-5cd3-b7a3-19b62596de35",
+      "title": "Event-driven architecture",
+      "title_fr": "Event-driven architecture",
+      "description": "",
+      "description_fr": "",
+      "published": true,
+      "sort_order": 0,
+      "data": {}
+    },
+    {
+      "id": "670d22dc-b6f9-56cc-af39-e0c5f01e518d",
+      "title": "Event Sourcing",
+      "title_fr": "Event Sourcing",
+      "description": "",
+      "description_fr": "",
+      "published": true,
+      "sort_order": 0,
+      "data": {}
+    },
+    {
+      "id": "cd8c1cf5-769e-5d7f-834e-be3b8f523cb8",
+      "title": "CQRS",
+      "title_fr": "CQRS",
+      "description": "",
+      "description_fr": "",
+      "published": true,
+      "sort_order": 0,
+      "data": {}
+    },
+    {
+      "id": "7b2c05b7-df78-5f65-a4ce-35c5206fd585",
+      "title": "Axon Framework",
+      "title_fr": "Axon Framework",
+      "description": "",
+      "description_fr": "",
+      "published": true,
+      "sort_order": 0,
+      "data": {}
+    },
+    {
+      "id": "7b4c6c45-6da6-553c-abd5-d8c0334baf81",
+      "title": "Distributed systems",
+      "title_fr": "Distributed systems",
+      "description": "",
+      "description_fr": "",
+      "published": true,
+      "sort_order": 0,
+      "data": {}
+    },
+    {
+      "id": "e4cbace4-44d0-5093-844b-f8009c5ab8c5",
+      "title": "React",
+      "title_fr": "React",
+      "description": "",
+      "description_fr": "",
+      "published": true,
+      "sort_order": 0,
+      "data": {}
+    },
+    {
+      "id": "72f98bb2-72ec-579f-851f-d74f4e600989",
+      "title": "TypeScript",
+      "title_fr": "TypeScript",
+      "description": "",
+      "description_fr": "",
+      "published": true,
+      "sort_order": 0,
+      "data": {}
+    },
+    {
+      "id": "11721d3a-0dcd-540c-9dae-285a4414b24c",
+      "title": "JavaScript",
+      "title_fr": "JavaScript",
+      "description": "",
+      "description_fr": "",
+      "published": true,
+      "sort_order": 0,
+      "data": {}
+    },
+    {
+      "id": "2411f16a-b9af-5ce0-918d-20507cbc40f8",
+      "title": "HTML5",
+      "title_fr": "HTML5",
+      "description": "",
+      "description_fr": "",
+      "published": true,
+      "sort_order": 0,
+      "data": {}
+    },
+    {
+      "id": "b59e84bc-1d0b-5bca-ab93-95386b4e7ca3",
+      "title": "CSS3",
+      "title_fr": "CSS3",
+      "description": "",
+      "description_fr": "",
+      "published": true,
+      "sort_order": 0,
+      "data": {}
+    },
+    {
+      "id": "22a28529-7d28-58d9-b689-f7b13656d684",
+      "title": "Tailwind CSS",
+      "title_fr": "Tailwind CSS",
+      "description": "",
+      "description_fr": "",
+      "published": true,
+      "sort_order": 0,
+      "data": {}
+    },
+    {
+      "id": "485af137-da07-54fb-b308-7bc3469b0596",
+      "title": "PostgreSQL",
+      "title_fr": "PostgreSQL",
+      "description": "",
+      "description_fr": "",
+      "published": true,
+      "sort_order": 0,
+      "data": {}
+    },
+    {
+      "id": "fa263a0c-aa72-5a89-94cf-9b892abad070",
+      "title": "MySQL",
+      "title_fr": "MySQL",
+      "description": "",
+      "description_fr": "",
+      "published": true,
+      "sort_order": 0,
+      "data": {}
+    },
+    {
+      "id": "b1a65a69-a309-5449-b6aa-04524661fdc4",
+      "title": "Oracle Database",
+      "title_fr": "Oracle Database",
+      "description": "",
+      "description_fr": "",
+      "published": true,
+      "sort_order": 0,
+      "data": {}
+    },
+    {
+      "id": "7234d30b-315c-57a5-9d16-eec0d52a4287",
+      "title": "H2 Database",
+      "title_fr": "H2 Database",
+      "description": "",
+      "description_fr": "",
+      "published": true,
+      "sort_order": 0,
+      "data": {}
+    },
+    {
+      "id": "82765711-d3ed-5061-bfb2-73cb4cffbf7a",
+      "title": "SQL",
+      "title_fr": "SQL",
+      "description": "",
+      "description_fr": "",
+      "published": true,
+      "sort_order": 0,
+      "data": {}
+    },
+    {
+      "id": "c7399a1b-f76c-5c6c-bdae-bd7325392aea",
+      "title": "PL/SQL",
+      "title_fr": "PL/SQL",
+      "description": "",
+      "description_fr": "",
+      "published": true,
+      "sort_order": 0,
+      "data": {}
+    },
+    {
+      "id": "39dcf43a-f28b-5921-8be3-71f5c218f992",
+      "title": "Flyway",
+      "title_fr": "Flyway",
+      "description": "",
+      "description_fr": "",
+      "published": true,
+      "sort_order": 0,
+      "data": {}
+    },
+    {
+      "id": "15eba1f7-7935-5082-8893-78283490f025",
+      "title": "Docker",
+      "title_fr": "Docker",
+      "description": "",
+      "description_fr": "",
+      "published": true,
+      "sort_order": 0,
+      "data": {}
+    },
+    {
+      "id": "464778d2-8833-5891-8fdb-450833231bbe",
+      "title": "Docker Compose",
+      "title_fr": "Docker Compose",
+      "description": "",
+      "description_fr": "",
+      "published": true,
+      "sort_order": 0,
+      "data": {}
+    },
+    {
+      "id": "6094fe22-aec8-536d-9a03-d074bdf6d5d4",
+      "title": "Git",
+      "title_fr": "Git",
+      "description": "",
+      "description_fr": "",
+      "published": true,
+      "sort_order": 0,
+      "data": {}
+    },
+    {
+      "id": "9b4b78f3-54c4-504a-baa5-afd5f818ce4b",
+      "title": "GitHub",
+      "title_fr": "GitHub",
+      "description": "",
+      "description_fr": "",
+      "published": true,
+      "sort_order": 0,
+      "data": {}
+    },
+    {
+      "id": "cd33d84e-1f89-59d5-9489-ead6a633d49f",
+      "title": "Linux",
+      "title_fr": "Linux",
+      "description": "",
+      "description_fr": "",
+      "published": true,
+      "sort_order": 0,
+      "data": {}
+    },
+    {
+      "id": "47505ef8-f0f6-5313-af4e-372a4069b8c0",
+      "title": "AWS EC2",
+      "title_fr": "AWS EC2",
+      "description": "",
+      "description_fr": "",
+      "published": true,
+      "sort_order": 0,
+      "data": {}
+    },
+    {
+      "id": "fe2aa4b9-5034-58e5-9712-51b9a28207dd",
+      "title": "AWS ECS",
+      "title_fr": "AWS ECS",
+      "description": "",
+      "description_fr": "",
+      "published": true,
+      "sort_order": 0,
+      "data": {}
+    },
+    {
+      "id": "97aa902b-3a9f-5d86-9132-2a26205e63ae",
+      "title": "AWS ECR",
+      "title_fr": "AWS ECR",
+      "description": "",
+      "description_fr": "",
+      "published": true,
+      "sort_order": 0,
+      "data": {}
+    },
+    {
+      "id": "8f26f750-53f2-544a-a5ae-98178ad9a462",
+      "title": "AWS S3",
+      "title_fr": "AWS S3",
+      "description": "",
+      "description_fr": "",
+      "published": true,
+      "sort_order": 0,
+      "data": {}
+    },
+    {
+      "id": "3cb1090a-5b34-51c4-b8dc-f9b9a87183ad",
+      "title": "AWS IAM",
+      "title_fr": "AWS IAM",
+      "description": "",
+      "description_fr": "",
+      "published": true,
+      "sort_order": 0,
+      "data": {}
+    },
+    {
+      "id": "6db08bb2-1ab2-5d46-a452-c67103f088a5",
+      "title": "AWS VPC",
+      "title_fr": "AWS VPC",
+      "description": "",
+      "description_fr": "",
+      "published": true,
+      "sort_order": 0,
+      "data": {}
+    },
+    {
+      "id": "ccc1098c-24b7-5aca-944e-de9c2818b011",
+      "title": "AWS CloudWatch",
+      "title_fr": "AWS CloudWatch",
+      "description": "",
+      "description_fr": "",
+      "published": true,
+      "sort_order": 0,
+      "data": {}
+    },
+    {
+      "id": "15138aa6-cea5-564d-96fd-f73695412788",
+      "title": "CI/CD fundamentals",
+      "title_fr": "CI/CD fundamentals",
+      "description": "",
+      "description_fr": "",
+      "published": true,
+      "sort_order": 0,
+      "data": {}
+    },
+    {
+      "id": "dfbcd7f1-c5a1-5f8e-8ebb-199db6de76e0",
+      "title": "Spring AI",
+      "title_fr": "Spring AI",
+      "description": "",
+      "description_fr": "",
+      "published": true,
+      "sort_order": 0,
+      "data": {}
+    },
+    {
+      "id": "3e599e1c-d39a-510c-b0e4-26ce5a01e5bc",
+      "title": "Model Context Protocol",
+      "title_fr": "Model Context Protocol",
+      "description": "",
+      "description_fr": "",
+      "published": true,
+      "sort_order": 0,
+      "data": {}
+    },
+    {
+      "id": "3c27832b-b0e9-5b95-a91e-af442ad9a229",
+      "title": "Ollama",
+      "title_fr": "Ollama",
+      "description": "",
+      "description_fr": "",
+      "published": true,
+      "sort_order": 0,
+      "data": {}
+    },
+    {
+      "id": "8edfa56c-e630-5b05-bf98-ccf7d9494ada",
+      "title": "LLM integration",
+      "title_fr": "LLM integration",
+      "description": "",
+      "description_fr": "",
+      "published": true,
+      "sort_order": 0,
+      "data": {}
+    },
+    {
+      "id": "05da0ff9-ea50-5a97-9e0e-fe2689bed64a",
+      "title": "Natural Language Processing",
+      "title_fr": "Natural Language Processing",
+      "description": "",
+      "description_fr": "",
+      "published": true,
+      "sort_order": 0,
+      "data": {}
+    },
+    {
+      "id": "c329fcea-34ce-5b96-9eb1-874b81847ea8",
+      "title": "SOLID principles",
+      "title_fr": "SOLID principles",
+      "description": "",
+      "description_fr": "",
+      "published": true,
+      "sort_order": 0,
+      "data": {}
+    },
+    {
+      "id": "1c99ccca-db77-5196-b6ab-afd61fb67c2f",
+      "title": "Design patterns",
+      "title_fr": "Design patterns",
+      "description": "",
+      "description_fr": "",
+      "published": true,
+      "sort_order": 0,
+      "data": {}
+    },
+    {
+      "id": "87242e7d-c64f-55ae-b352-7ee37803a092",
+      "title": "Object-oriented programming",
+      "title_fr": "Object-oriented programming",
+      "description": "",
+      "description_fr": "",
+      "published": true,
+      "sort_order": 0,
+      "data": {}
+    },
+    {
+      "id": "6dc5c0eb-8380-577c-b1f8-add250eaed55",
+      "title": "UML",
+      "title_fr": "UML",
+      "description": "",
+      "description_fr": "",
+      "published": true,
+      "sort_order": 0,
+      "data": {}
+    },
+    {
+      "id": "4ed14531-9715-55e2-891f-8883bc4d3af3",
+      "title": "JUnit",
+      "title_fr": "JUnit",
+      "description": "",
+      "description_fr": "",
+      "published": true,
+      "sort_order": 0,
+      "data": {}
+    },
+    {
+      "id": "d43c2005-dfa8-53aa-9529-9d5856a81e77",
+      "title": "Mockito",
+      "title_fr": "Mockito",
+      "description": "",
+      "description_fr": "",
+      "published": true,
+      "sort_order": 0,
+      "data": {}
+    },
+    {
+      "id": "853ac9e6-8caa-55f9-b9a3-4e795e400e7a",
+      "title": "Unit testing",
+      "title_fr": "Unit testing",
+      "description": "",
+      "description_fr": "",
+      "published": true,
+      "sort_order": 0,
+      "data": {}
+    },
+    {
+      "id": "0132ca6c-98e9-53ac-aa46-875231fb3a3f",
+      "title": "Test-driven development",
+      "title_fr": "Test-driven development",
+      "description": "",
+      "description_fr": "",
+      "published": true,
+      "sort_order": 0,
+      "data": {}
+    },
+    {
+      "id": "26603962-731e-5eff-968b-58d957776e7d",
+      "title": "Clean architecture principles",
+      "title_fr": "Clean architecture principles",
+      "description": "",
+      "description_fr": "",
+      "published": true,
+      "sort_order": 0,
+      "data": {}
+    },
+    {
+      "id": "2cad2584-5f7a-5d6f-b8b3-aeeaff8fe336",
+      "title": "Agile development",
+      "title_fr": "Agile development",
+      "description": "",
+      "description_fr": "",
+      "published": true,
+      "sort_order": 0,
+      "data": {}
+    }
+  ],
+  "project_images": []
+}
