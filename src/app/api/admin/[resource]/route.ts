@@ -7,6 +7,7 @@ import {
   profileSchema,
   settingsSchema,
   projectDataSchema,
+  resourceDataSchemas,
 } from '@/lib/validation';
 import { checkOrigin, apiError } from '@/lib/admin-security';
 import { z } from 'zod';
@@ -61,6 +62,21 @@ export async function POST(request: Request, { params }: Context) {
     }
     const record = recordSchema.parse(body);
     if (resource === 'projects') record.data = projectDataSchema.parse(record.data);
+    const dataSchema = resourceDataSchemas[resource];
+    if (dataSchema) record.data = dataSchema.parse(record.data);
+    if (record.published && resource !== 'media') {
+      const ids = [
+        ...new Set(JSON.stringify(record.data).match(/(?<=\/api\/media\/)[a-f0-9-]{36}/g) || []),
+      ];
+      if (ids.length) {
+        const { data: mediaRows, error: mediaError } = await db
+          .from('media')
+          .select('id,published')
+          .in('id', ids);
+        if (mediaError || mediaRows?.length !== ids.length || mediaRows.some((m) => !m.published))
+          throw new Error('Publish all referenced media files before publishing this record.');
+      }
+    }
     // Media paths and MIME metadata are immutable after a verified upload.
     if (resource === 'media') {
       if (!record.id) throw new Error('Use the upload endpoint to add media');

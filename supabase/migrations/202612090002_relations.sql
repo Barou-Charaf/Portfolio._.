@@ -43,3 +43,16 @@ create trigger select_resume before insert or update of data on public.resumes f
 -- Rebuild indices for installations that applied the seed before this migration.
 update public.projects set data=data;
 update public.skills set data=data;
+create unique index project_category_title_unique on public.project_categories(title);
+create unique index skill_category_title_unique on public.skill_categories(title);
+create unique index technology_title_unique on public.technologies(title);
+create function public.sync_category_names() returns trigger language plpgsql set search_path='' as $$
+declare replacement text; target_table text;
+begin
+ replacement=case when tg_op='DELETE' then '' else new.title end;
+ target_table=case when tg_table_name='project_categories' then 'projects' else 'skills' end;
+ execute format('update public.%I set data=jsonb_set(data,''{category}'',to_jsonb($1::text)) where data->>''category''=$2',target_table) using replacement,old.title;
+ if tg_op='DELETE' then return old; end if;return new;
+end $$;
+create trigger rename_project_category after update of title or delete on public.project_categories for each row execute function public.sync_category_names();
+create trigger rename_skill_category after update of title or delete on public.skill_categories for each row execute function public.sync_category_names();

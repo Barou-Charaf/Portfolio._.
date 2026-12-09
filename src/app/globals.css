@@ -176,13 +176,13 @@ svg {
   transform: translateY(-2px);
 }
 .button-primary {
-  background: var(--accent);
+  background: color-mix(in srgb, var(--accent) 88%, black);
   color: #fff;
   box-shadow: 0 3px 15px #8b5cf621;
 }
 .button-primary:hover {
   box-shadow: 0 0 22px #8b5cf64a;
-  background: #9469f8;
+  background: color-mix(in srgb, var(--accent) 92%, black);
 }
 .button-outline {
   background: var(--card);
@@ -3175,3 +3175,6 @@ td > small {
     font-size: 10px;
   }
 }
+.profile-headline{color:var(--accent-light)!important;font-size:12px!important;line-height:1.8!important;margin-bottom:14px!important}
+:root[data-theme=light] .role-rotator{color:#545063}
+:root[data-theme=light] .contact-form label{color:#565160}

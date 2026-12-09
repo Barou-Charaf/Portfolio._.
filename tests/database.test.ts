@@ -84,6 +84,23 @@ describe.sequential('real PostgreSQL authorization policies', () => {
       ).rows,
     ).toHaveLength(1);
   });
+  it('maintains normalized project relationships', async () => {
+    await role('authenticated', admin);
+    const relations = await db.query('select * from public.project_technologies');
+    expect(relations.rows.length).toBeGreaterThan(20);
+    const projects = await db.query<{category_id:string}>('select category_id from public.projects where published');
+    expect(projects.rows.every((p) => p.category_id)).toBe(true);
+  });
+  it('selects only one active resume per language', async () => {
+    await role('authenticated', admin);
+    await db.exec(
+      'insert into public.resumes(title,data) values(\'English one\',\'{"language":"en","active":true}\'),(\'English two\',\'{"language":"en","active":true}\'),(\'French one\',\'{"language":"fr","active":true}\')',
+    );
+    const active = await db.query(
+      "select title from public.resumes where data->>'active'='true' order by title",
+    );
+    expect(active.rows).toEqual([{ title: 'English two' }, { title: 'French one' }]);
+  });
   it('enforces storage authorization', async () => {
     await role('authenticated', outsider);
     await expect(

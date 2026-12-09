@@ -37,10 +37,14 @@ export default async function Project({ params }: Props) {
     p = data.projects.find((p) => p.data.slug === slug);
   if (!p) notFound();
   const index = data.projects.indexOf(p);
-  const images = [...new Set([
-    ...strings(p.data.gallery),
-    ...data.project_images.filter((i) => i.data.project_slug === slug).map((i) => field(i, 'url')),
-  ])];
+  const images = [
+    ...new Set([
+      ...strings(p.data.gallery),
+      ...data.project_images
+        .filter((i) => i.data.project_slug === slug)
+        .map((i) => field(i, 'url')),
+    ]),
+  ];
   return (
     <>
       <Navigation locale={locale} sections={data.settings.sections} />

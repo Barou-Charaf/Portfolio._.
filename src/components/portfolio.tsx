@@ -72,6 +72,7 @@ export function PortfolioPage({ data, locale }: { data: Portfolio; locale: Local
                   ? 'Une approche centrée sur le backend.'
                   : 'A backend-first mindset.'}
               </h3>
+              <p className="profile-headline">{locale === 'fr' ? p.headline_fr : p.headline}</p>
               <p>{locale === 'fr' ? p.biography_fr : p.biography}</p>
               <div className="bento-foot">
                 <span className="badge">Java</span>
@@ -160,7 +161,17 @@ export function PortfolioPage({ data, locale }: { data: Portfolio; locale: Local
               <details className="timeline-item" key={r.id} open={i === 0}>
                 <summary>
                   <span className="timeline-icon">
-                    <Briefcase size={18} />
+                    {field(r, 'logo') ? (
+                      <Image
+                        src={field(r, 'logo')}
+                        alt={field(r, 'organization')}
+                        width={36}
+                        height={36}
+                        unoptimized
+                      />
+                    ) : (
+                      <Briefcase size={18} />
+                    )}
                   </span>
                   <div className="timeline-title">
                     <span className="timeline-date mono">
@@ -197,7 +208,17 @@ export function PortfolioPage({ data, locale }: { data: Portfolio; locale: Local
               <details key={r.id} className="panel education-card" open>
                 <summary>
                   <span className="panel-icon">
-                    <GraduationCap size={23} />
+                    {field(r, 'logo') ? (
+                      <Image
+                        src={field(r, 'logo')}
+                        alt={field(r, 'organization')}
+                        width={36}
+                        height={36}
+                        unoptimized
+                      />
+                    ) : (
+                      <GraduationCap size={23} />
+                    )}
                   </span>
                   <span className="mono muted small">
                     {field(r, 'start')} — {field(r, 'end')}

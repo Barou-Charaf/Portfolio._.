@@ -49,7 +49,14 @@ export function Contact({ profile, locale }: { profile: Profile; locale: Locale 
       if (!response.ok) throw new Error(body.error);
       setSuccess(true);
       setResult(t.sent);
-      reset({ name: '', email: '', subject: '', message: '', website: '', startedAt: Date.now() });
+      reset({
+        name: '',
+        email: '',
+        subject: '',
+        message: '',
+        website: '',
+        startedAt: values.startedAt,
+      });
     } catch (error) {
       setResult(error instanceof Error ? error.message : 'Unable to send message.');
     }

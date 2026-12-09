@@ -1,0 +1,142 @@
+# Charaf Barou · Engineering portfolio
+
+A bilingual Next.js App Router portfolio and private Supabase CMS. The public experience follows the requested charcoal / purple design system: `#08090B`, `#0D0E12`, `#111217`, `#8B5CF6`, `#A78BFA`, `#F5F5F5`, `#9CA3AF`, and `#24242E`. Geist and JetBrains Mono are served locally.
+
+## Start locally
+
+Requires Node.js 24 and npm. No Supabase account is needed to preview the public portfolio.
+
+```bash
+npm ci
+cp .env.example .env.local
+npm run dev
+```
+
+Open `http://localhost:3000/en` or `/fr`. `/admin` redirects to the private login. Without Supabase credentials, sign-in is disabled and the contact form explicitly reports that email should be used instead. It never claims an unsaved message was delivered.
+
+The supplied content is in `src/data/portfolio.json`. It is the bundled public fallback, not an administration mock database. No CV, portrait, screenshot, certification, repository link, deployment URL, completion status, or performance metric has been invented. Project cover art is labeled concept art.
+
+## Supabase setup
+
+1. Create a free Supabase project.
+2. Run both SQL files in `supabase/migrations` in filename order using the SQL Editor. Alternatively, link the project with the Supabase CLI and run `supabase db push`.
+3. Run `supabase/seed.sql` once. It is idempotent by stable record IDs and will not overwrite edited records.
+4. In Authentication settings, **disable new user sign-ups**. Use email/password authentication. Set the site URL to your local or deployed site.
+5. In Authentication → Users, create your administrator account with a strong password. Copy its user UUID. Enroll it from the SQL Editor:
+
+```sql
+insert into public.administrators (user_id)
+values ('REPLACE_WITH_YOUR_AUTH_USER_UUID');
+```
+
+There is no public registration or role-management endpoint. Do not put the UUID placeholder or a password into committed source. To revoke access, delete the corresponding administrator row. Authorization is checked against this table on every protected page and API operation.
+
+6. Fill `.env.local`:
+
+| Variable                               | Purpose                                                                     |
+| -------------------------------------- | --------------------------------------------------------------------------- |
+| `NEXT_PUBLIC_SITE_URL`                 | Full origin, e.g. `http://localhost:3000` or your Vercel URL                |
+| `NEXT_PUBLIC_SUPABASE_URL`             | Supabase project URL                                                        |
+| `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` | Public publishable key (legacy anon keys also work)                         |
+| `SUPABASE_SERVICE_ROLE_KEY`            | Server-only secret for contact persistence and authorized signed media URLs |
+| `CONTACT_HASH_SECRET`                  | Random 32-byte secret; generate with `openssl rand -hex 32`                 |
+
+Restart the app after changing variables. The service-role key is only imported from server-only modules and must never use a `NEXT_PUBLIC_` prefix.
+
+## Content management
+
+Visit `/admin/login`. The administration workspace includes:
+
+- Real database counts for projects, publication states, featured projects, skills, and unread messages; Recharts displays project inventory, not fabricated visitor analytics.
+- Projects: create/edit/delete, duplicate to a draft, publish/unpublish, feature/unfeature, reorder, manage categories and technology tags, private previews, bilingual Markdown case studies, covers, architecture diagrams, and reorderable galleries.
+- Profile: identity, biography, contact links, portrait, career goals, availability, and internship dates.
+- Skills, categories, technologies, experience, education, certifications, and social links: editable records with ordering and publication state.
+- Media: drag-and-drop or multiple uploads, client-side image compression, previews, editable names and alternative text, search, copy URL, and deletion protection for referenced assets.
+- Resumes: separate English/French PDF records, preview/download, replacement via the media picker, and one selected CV per language enforced transactionally.
+- Inbox: search, read/unread, archive, delete, and reply through the administrator's email client. Reply links do not send email automatically.
+- Settings: metadata, accent, default language, social image, and visible sections in the desired order.
+- Database audit log of content mutations.
+
+Forms support English and French fields. Empty translated fields fall back to English. Markdown is rendered using `react-markdown` without raw HTML support. Use the media library for images and PDFs, then select them in the content editor. Public content and administration share visual tokens; the dashboard controls are in English.
+
+### Images and CVs
+
+The migration creates a **private** `portfolio` Storage bucket. Browser uploads require both a valid administrator session and database authorization. JPEG, PNG, WebP and PDF signatures are checked on the server; SVG and HTML uploads are not accepted.
+
+Uploads default to private metadata. Add alternative text, then explicitly publish a file before referencing it publicly. Public visitors can access only published media metadata. `/api/media/:id` verifies metadata visibility with the requesting session before generating a short-lived, 120-second signed storage URL. Signed URLs already issued remain valid until their expiration.
+
+Images are resized to at most 2,000 pixels and compressed to WebP where this reduces size. Original uploads must be at most 10 MB and the final upload must be below 4 MB, keeping each request below Vercel's request body limit. Multi-file selections upload one file at a time. PDFs are not altered. Deletion is refused if a content record references the asset.
+
+To replace a CV, upload and publish the new PDF, edit its resume record, choose the new file, and save. The old file can be removed after it is no longer referenced. Resume links appear only after a published active CV exists for the current language.
+
+## Architecture and security
+
+```text
+src/app/[locale]          Public server-rendered English/French routes
+src/app/admin             Server-authorized CMS and authentication
+src/app/api/admin         Authenticated, same-origin mutations and uploads
+src/app/api/contact       Validated public contact endpoint
+src/app/api/media          Metadata-authorized signed storage URLs
+src/components            Public interactions and shared shadcn-style primitives
+src/components/admin      CMS screens and record editor
+src/lib                   Validation, data access, translations, Supabase clients
+src/data/portfolio.json   Persistent bundled public snapshot
+supabase/migrations       Tables, RLS, storage, contact quota, audit and relation triggers
+supabase/seed.sql          Owner-supplied professional content
+```
+
+- Supabase server-side cookies are refreshed in `src/proxy.ts`. Protected pages and API handlers independently verify the current user and allowlist membership. Frontend redirects are not the authorization boundary.
+- RLS restricts public reads to published content. Drafts, inbox messages and audit entries are private. Authenticated users who are not administrators cannot edit content or grant themselves access.
+- Project/technology relations, category references, and screenshot records are synchronized in the same database transaction as a project save.
+- Contact validation runs on the server. A hidden honeypot and minimum form interaction time deter simple bots. A PostgreSQL function atomically permits at most five messages per hashed IP per hour. Public roles cannot invoke that function or directly insert messages.
+- Vercel's trusted `x-vercel-forwarded-for` header supplies the address. Non-Vercel hosting uses one conservative shared quota unless you adapt the trusted proxy logic. Raw IP addresses are not stored. Old quota buckets are deleted during real submissions; no keepalive traffic or background jobs are used.
+- Admin mutations verify the request Origin. React escaping, safe-link checks, non-HTML Markdown, upload restrictions, and security response headers provide additional boundaries.
+- Authentication throttling is handled by Supabase Auth. Enable its available CAPTCHA protections if your deployment receives abuse. The app has no mandatory paid API or email provider.
+
+The schema combines relational IDs, joins and constraints with typed JSONB content for optional, bilingual editorial fields. All content writes are schema validated at the API boundary. Do not use the service role as the browser key.
+
+## Public snapshot and availability
+
+Successful public reads are retained in the Next.js Data Cache (`published-portfolio-v1`). Publishing invalidates the `portfolio` tag using stale-while-revalidate: the next request triggers regeneration while visitors retain the previous complete result. Failed refreshes throw rather than overwrite the last successful cached value. Pages remain server rendered and use this shared cache.
+
+The committed `src/data/portfolio.json` is a persistent, independent fallback for initial requests when Supabase is unavailable, paused, or not configured. It survives app restarts and deployments. To capture updated published content in this bundled fallback:
+
+```bash
+npm run snapshot
+# Review and commit src/data/portfolio.json, then redeploy.
+```
+
+The export uses the public key and published rows only, and replaces the file atomically after every query succeeds. Live published content refreshes automatically after CMS saves; updating the bundled fallback requires this export and deployment. The fallback contains text and asset references, not copies of remote Storage files. Previously unseen remote assets need Supabase to be available. A database outage during a cold cache can therefore show the last bundled version, while warm deployments retain the most recent cached public version.
+
+## Deploy on Vercel Hobby
+
+1. Push this repository to GitHub.
+2. Import it into Vercel using the Next.js framework preset. Select Node.js 24.
+3. Set all environment variables above for the intended environment. Set `NEXT_PUBLIC_SITE_URL` to the actual `https://your-project.vercel.app` URL; redeploy after correcting it.
+4. Use the standard `npm run build` command and the default Next.js output. No dedicated backend is needed.
+5. Update Supabase Authentication's site URL and allowed redirects to the deployment origin. Keep public sign-ups disabled.
+6. Sign in at `/admin/login`, verify the seeded content, and send a real test message before sharing the portfolio.
+
+No domain purchase is necessary. Avoid committing `.env.local`, service-role keys, generated test credentials, or private messages. The repository includes `.env.example` only.
+
+## Verification
+
+```bash
+npm run typecheck
+npm run lint
+npm test
+npm run build
+npm run test:e2e
+```
+
+Unit tests cover contact validation, unsafe URLs, content integrity and file signatures. Integration tests execute the actual migrations and seed in PGlite (real PostgreSQL) with a small fixture representing Supabase's `auth` and `storage` schemas, then test anonymous access, non-admin denial, administrator edits, audit logging, Storage RLS and contact throttling. The optional pgcrypto extension is omitted in that fixture because core PostgreSQL already supplies `gen_random_uuid`.
+
+Playwright tests cover desktop/mobile layout, French navigation, project filtering and details, the command palette, terminal, architecture interaction, form validation and protected-route behavior. They use an installed Google Chrome by default; run `npx playwright install chrome` if needed. The test web server uses the production build. GitHub Actions runs these checks on pushes and pull requests.
+
+Live Supabase credentials are still required to validate provider-specific authentication, real Storage uploads, and the complete deployed CMS flow. Passing the local PostgreSQL fixture does not substitute for a smoke test against your configured Supabase project.
+
+## Accessibility and performance
+
+Semantic sections, form labels, visible focus states, a skip link, keyboard-operable Radix dialogs, native expandable details, responsive layouts, image dimensions, and reduced-motion support are included. Fonts are self-hosted. Metadata, canonical URLs, alternate-language links, JSON-LD, a generated social card, sitemap and robots rules are provided; admin routes are marked noindex. Dynamic asset authorization means managed images use their real browser URLs without a shared Next image cache that could accidentally retain private images.
+
+No Lighthouse score is claimed without a measured deployment audit. The written AgentFolio visual requirements were available during implementation; an actual reference screenshot was not included in the accessible attachments.

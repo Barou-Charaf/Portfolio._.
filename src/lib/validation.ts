@@ -127,3 +127,46 @@ export function inspectUpload(bytes: Uint8Array, mime: string) {
     );
   return false;
 }
+
+const shortText = z.string().max(300).default('');
+const editorialDate = z
+  .string()
+  .regex(/^$|^\d{4}(-\d{2})?(-\d{2})?$/)
+  .default('');
+export const resourceDataSchemas: Partial<Record<Resource, z.ZodType<Record<string, unknown>>>> = {
+  skills: z.object({
+    category: shortText,
+    proficiency: z.enum(['Core Expertise', 'Practical Experience', 'Currently Exploring']),
+    icon: z.enum(['code', 'server', 'database', 'cloud']).default('code'),
+    featured: z.boolean().default(false),
+  }),
+  experiences: z.object({
+    organization: shortText,
+    start: editorialDate,
+    end: editorialDate,
+    project: shortText,
+    technologies: z.array(z.string().max(80)).max(100).default([]),
+    logo: asset.optional(),
+  }),
+  education: z.object({
+    organization: shortText,
+    institution: shortText,
+    start: editorialDate,
+    end: editorialDate,
+    logo: asset.optional(),
+  }),
+  certifications: z.object({
+    organization: shortText,
+    issued: editorialDate,
+    expires: editorialDate,
+    credential: shortText,
+    verification: url.optional(),
+    image: asset.optional(),
+  }),
+  resumes: z.object({
+    language: z.enum(['en', 'fr']),
+    url: asset,
+    active: z.boolean().default(false),
+  }),
+  social_links: z.object({ url }),
+};
