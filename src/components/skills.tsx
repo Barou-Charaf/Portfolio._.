@@ -1,22 +1,6 @@
-'use client';
-import { useState } from 'react';
-import {
-  Code2,
-  Server,
-  Database,
-  Cloud,
-  BrainCircuit,
-  Boxes,
-  Braces,
-  Coffee,
-  Leaf,
-  Container,
-  GitBranch,
-  Globe,
-} from 'lucide-react';
 import { type ContentRecord, type Locale, localized, field } from '@/lib/types';
-import { dict } from '@/lib/i18n';
-const icons = [Server, Boxes, Code2, Database, Cloud, BrainCircuit, Braces];
+import { TechnologyBadge } from './ui/technology-badge';
+
 export function Skills({
   skills,
   categories,
@@ -26,81 +10,46 @@ export function Skills({
   categories: ContentRecord[];
   locale: Locale;
 }) {
-  const [selected, setSelected] = useState(categories[0]?.title || '');
-  const t = dict(locale);
+  const groups = categories.map((category) => ({
+    name: category.title,
+    label: localized(category, 'title', locale),
+    skills: skills.filter((skill) => field(skill, 'category') === category.title),
+  }));
+
+  // Keep newly added or uncategorized dashboard skills visible as well.
+  for (const skill of skills) {
+    const category = field(skill, 'category');
+    if (categories.some((item) => item.title === category)) continue;
+    const group = groups.find((item) => item.name === category);
+    if (group) group.skills.push(skill);
+    else
+      groups.push({
+        name: category,
+        label: category || (locale === 'fr' ? 'Autres compétences' : 'Other skills'),
+        skills: [skill],
+      });
+  }
+
   return (
-    <div className="skills-layout">
-      <div className="skill-categories" role="group" aria-label={t.skills}>
-        {categories.map((c, i) => {
-          const Icon = icons[i % icons.length];
-          return (
-            <button
-              key={c.id}
-              aria-pressed={selected === c.title}
-              className={selected === c.title ? 'selected' : ''}
-              onClick={() => setSelected(c.title)}
-            >
-              <Icon size={18} />
-              {localized(c, 'title', locale)}
-              <span>{skills.filter((s) => field(s, 'category') === c.title).length}</span>
-            </button>
-          );
-        })}
-      </div>
-      <div className="skills-panel">
-        <div className="skills-panel-heading">
-          <span className="mono accent">
-            {locale === 'fr' ? 'outils_du_métier' : 'tools_of_the_trade'}
-          </span>
-          <span className="muted small">
-            {locale === 'fr' ? 'Toujours en apprentissage' : 'Always learning'}
-          </span>
-        </div>
-        <div className="skills-grid">
-          {skills
-            .filter((s) => field(s, 'category') === selected)
-            .map((s) => {
-              const iconName = field(s, 'icon');
-              const Icon =
-                iconName === 'database'
-                  ? Database
-                  : iconName === 'cloud'
-                    ? Cloud
-                    : iconName === 'server'
-                      ? Server
-                      : s.title === 'Java'
-                        ? Coffee
-                        : s.title.includes('Spring')
-                          ? Leaf
-                          : s.title.includes('Docker')
-                            ? Container
-                            : s.title === 'Git'
-                              ? GitBranch
-                              : s.title.includes('API')
-                                ? Globe
-                                : Code2;
-              return (
-                <div
-                  className="skill-card"
-                  key={s.id}
-                  title={localized(s, 'description', locale) || field(s, 'proficiency')}
-                >
-                  <Icon size={23} />
-                  <div>
-                    <h3>{localized(s, 'title', locale)}</h3>
-                    <p>
-                      {field(s, 'proficiency') === 'Core Expertise'
-                        ? t.core
-                        : field(s, 'proficiency') === 'Currently Exploring'
-                          ? t.exploring
-                          : t.practical}
-                    </p>
-                  </div>
-                </div>
-              );
-            })}
-        </div>
-      </div>
+    <div className="skill-collection">
+      {groups
+        .filter((group) => group.skills.length > 0)
+        .map((group) => (
+          <div className="skill-group" key={group.name}>
+            <h3 className="skill-group-label">{group.label}</h3>
+            <ul className="skill-badges" aria-label={group.label}>
+              {group.skills.map((skill) => (
+                <li key={skill.id}>
+                  <TechnologyBadge
+                    name={skill.title}
+                    label={localized(skill, 'title', locale)}
+                    description={localized(skill, 'description', locale) || undefined}
+                  />
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))}
     </div>
   );
 }

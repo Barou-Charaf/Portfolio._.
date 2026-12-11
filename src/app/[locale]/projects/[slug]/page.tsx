@@ -14,6 +14,7 @@ import { ProjectArt } from '@/components/project-art';
 import { ProjectCard } from '@/components/projects';
 import { Gallery } from '@/components/gallery';
 import { Button } from '@/components/ui/button';
+import { TechnologyBadge } from '@/components/ui/technology-badge';
 type Props = { params: Promise<{ locale: string; slug: string }> };
 export async function generateStaticParams() {
   const data = await getPortfolio();
@@ -70,9 +71,7 @@ export default async function Project({ params }: Props) {
           <p className="muted">{localized(p, 'description', locale)}</p>
           <div className="badges">
             {strings(p.data.technologies).map((tech) => (
-              <span className="badge" key={tech}>
-                {tech}
-              </span>
+              <TechnologyBadge key={tech} name={tech} />
             ))}
           </div>
           <div className="detail-actions">

@@ -1,0 +1,12 @@
+Technology logos from Devicon (MIT).
+https://github.com/devicons/devicon
+Source SVGs: icons/{name}/{name}-{variant}.svg, master, retrieved 2026-12-11.
+
+Original SVGs are stored locally; no external icon request is made by visitors.
+Product names and logos belong to their respective owners and identify technologies used.
+Spring modules share the Spring mark; AWS services share the AWS mark.
+Concepts and unmapped technologies use a neutral symbol, never an invented brand logo.
+
+Oracle SVG viewBox is cropped to the existing wordmark bounds for legibility.
+Monochrome logos use a white treatment in the dark theme.
+Model Context Protocol mark: Simple Icons (CC0), https://github.com/simple-icons/simple-icons/blob/develop/icons/modelcontextprotocol.svg, retrieved 2026-12-11.

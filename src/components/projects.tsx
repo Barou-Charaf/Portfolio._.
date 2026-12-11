@@ -8,6 +8,7 @@ import { type ContentRecord, type Locale, localized, strings, field } from '@/li
 import { dict } from '@/lib/i18n';
 import { safeUrl } from '@/lib/utils';
 import { ProjectArt } from './project-art';
+import { TechnologyBadge } from './ui/technology-badge';
 export function ProjectCard({
   project,
   index,
@@ -77,9 +78,7 @@ export function ProjectCard({
           {strings(project.data.technologies)
             .slice(0, 4)
             .map((tech) => (
-              <span key={tech} className="badge">
-                {tech}
-              </span>
+              <TechnologyBadge key={tech} name={tech} />
             ))}
           {strings(project.data.technologies).length > 4 && (
             <span className="badge">+{strings(project.data.technologies).length - 4}</span>

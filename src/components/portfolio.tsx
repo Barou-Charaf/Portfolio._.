@@ -25,6 +25,7 @@ import { Skills } from './skills';
 import { Architecture } from './architecture';
 import { Contact } from './contact';
 import { Gallery } from './gallery';
+import { TechnologyBadge } from './ui/technology-badge';
 export function SectionHeading({
   kicker,
   title,
@@ -169,9 +170,7 @@ export function PortfolioPage({ data, locale }: { data: Portfolio; locale: Local
                   <p>{localized(r, 'description', locale)}</p>
                   <div className="badges">
                     {strings(r.data.technologies).map((tech) => (
-                      <span className="badge" key={tech}>
-                        {tech}
-                      </span>
+                      <TechnologyBadge key={tech} name={tech} />
                     ))}
                   </div>
                   {strings(r.data.gallery).length > 0 && (
@@ -309,9 +308,7 @@ export function PortfolioPage({ data, locale }: { data: Portfolio; locale: Local
               <p className="hero-description">{t.intro}</p>
               <div className="hero-stack badges">
                 {['Java', 'Spring Boot', 'TypeScript', 'React', 'Docker'].map((tech) => (
-                  <span className="badge" key={tech}>
-                    {tech}
-                  </span>
+                  <TechnologyBadge key={tech} name={tech} />
                 ))}
               </div>
               <div className="hero-ctas">

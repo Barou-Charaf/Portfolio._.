@@ -20,7 +20,7 @@ export default function DocumentLayout({
   locale?: string;
 }) {
   return (
-    <html lang={locale} suppressHydrationWarning>
+    <html lang={locale} data-scroll-behavior="smooth" suppressHydrationWarning>
       {/* Shared document shell used by App Router root layouts. */}
       {/* eslint-disable-next-line @next/next/no-head-element */}
       <head>
