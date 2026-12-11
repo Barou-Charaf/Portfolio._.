@@ -1,0 +1,6 @@
+# Engineering hero artwork
+
+Generated with the built-in image generation tool; used as an editorial illustration, not a photograph of the portfolio owner or a project screenshot.
+
+Prompt:
+Create one premium editorial 3D illustration for the hero of a software engineer's personal portfolio. Landscape 4:3 composition. An elegant architectural sculpture made of precisely machined dark graphite blocks, a smoked violet glass arch, one frosted translucent lavender slab, thin brushed aluminium rails and three tiny luminous connection nodes, suggesting a thoughtfully designed distributed software system. A tangible refined product photograph / physically rendered still life, not a diagram or UI. Sculpture centered with generous breathing room, low pedestal, soft studio side lighting, very subtle purple edge light, crisp rich material textures. Seamless near-black background #08090B; grayscale and restrained purple #8B5CF6 only. Sophisticated and calm, tasteful architectural magazine aesthetic, high detail. No text, no letters, no logos, no people, no device screens, no neon cyberpunk, no rainbow gradients, no floating interface panels. This is an abstract editorial illustration, not a real project screenshot.

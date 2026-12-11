@@ -147,6 +147,7 @@ export const resourceDataSchemas: Partial<Record<Resource, z.ZodType<Record<stri
     project: shortText,
     technologies: z.array(z.string().max(80)).max(100).default([]),
     logo: asset.optional(),
+    gallery: z.array(asset).max(30).optional(),
   }),
   education: z.object({
     organization: shortText,

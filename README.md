@@ -8,13 +8,13 @@ Requires Node.js 24 and npm. No Supabase account is needed to preview the public
 
 ```bash
 npm ci
-cp .env.example .env.local
+cp -n .env.example .env.local
 npm run dev
 ```
 
 Open `http://localhost:3000/en` or `/fr`. `/admin` redirects to the private login. Without Supabase credentials, sign-in is disabled and the contact form explicitly reports that email should be used instead. It never claims an unsaved message was delivered.
 
-The supplied content is in `src/data/portfolio.json`. It is the bundled public fallback, not an administration mock database. No CV, portrait, screenshot, certification, repository link, deployment URL, completion status, or performance metric has been invented. Project cover art is labeled concept art.
+The supplied content is in `src/data/portfolio.json`. It is the bundled public fallback, not an administration mock database. No CV, portrait, screenshot, certification, repository link, deployment URL, completion status, or performance metric has been invented. Project cards show your uploaded screenshots; the project detail fallback is labeled concept art.
 
 ## Supabase setup
 
@@ -57,17 +57,27 @@ Visit `/admin/login`. The administration workspace includes:
 - Settings: metadata, accent, default language, social image, and visible sections in the desired order.
 - Database audit log of content mutations.
 
-Forms support English and French fields. Empty translated fields fall back to English. Markdown is rendered using `react-markdown` without raw HTML support. Use the media library for images and PDFs, then select them in the content editor. Public content and administration share visual tokens; the dashboard controls are in English.
+Forms support English and French fields. Empty translated fields fall back to English. Markdown is rendered using `react-markdown` without raw HTML support. Upload images and PDFs directly in each editor’s **Images & files** tab, or reuse an existing media-library file. Public content and administration share visual tokens; the dashboard controls are in English.
+
+### Add your project screenshots or personal photo
+
+1. Sign in at `/admin/login` with the account you created in Supabase Authentication.
+2. Open **Projects**, then click the pencil beside your project.
+3. Click **Add project screenshots & cover** or the **Images & files** tab.
+4. Upload a **Cover image** for the project card. Upload multiple images into **Screenshot gallery** for its detail page. Add image descriptions; use the up/down buttons to reorder screenshots.
+5. In **General**, enable **Published on the public portfolio**, then **Save changes**. The record and selected files become public. Leave Published off to keep new uploads private.
+
+The same tab is available in **Profile** (your photo), **Experience** (company logo and photo/screenshot gallery), **Education** (institution logo), **Certifications** (certificate), **Website settings** (social preview), and **Resumes** (PDF). You can preview, replace, remove, or reuse images without leaving the editor. Removing an image from a record does not delete it from the library.
 
 ### Images and CVs
 
 The migration creates a **private** `portfolio` Storage bucket. Browser uploads require both a valid administrator session and database authorization. JPEG, PNG, WebP and PDF signatures are checked on the server; SVG and HTML uploads are not accepted.
 
-Uploads default to private metadata. Add alternative text, then explicitly publish a file before referencing it publicly. Public visitors can access only published media metadata. `/api/media/:id` verifies metadata visibility with the requesting session before generating a short-lived, 120-second signed storage URL. Signed URLs already issued remain valid until their expiration.
+Uploads default to private metadata. Saving a published record (or your public profile/settings) publishes its selected files too. Saving a draft keeps newly uploaded files private. Existing public files stay public when reused in a draft. You can also publish files individually in Media library. File metadata/publication is saved before the content record; if that final save fails, uploaded files remain in Media library and files already published remain public. Public visitors can access only published media metadata. `/api/media/:id` verifies metadata visibility with the requesting session before generating a short-lived, 120-second signed storage URL. Signed URLs already issued remain valid until their expiration.
 
 Images are resized to at most 2,000 pixels and compressed to WebP where this reduces size. Original uploads must be at most 10 MB and the final upload must be below 4 MB, keeping each request below Vercel's request body limit. Multi-file selections upload one file at a time. PDFs are not altered. Deletion is refused if a content record references the asset.
 
-To replace a CV, upload and publish the new PDF, edit its resume record, choose the new file, and save. The old file can be removed after it is no longer referenced. Resume links appear only after a published active CV exists for the current language.
+To replace a CV, edit its resume record, open **Images & files**, upload the new PDF, and save the published record. The old file can be removed after it is no longer referenced. Resume links appear only after a published active CV exists for the current language.
 
 ## Architecture and security
 
@@ -97,7 +107,7 @@ The schema combines relational IDs, joins and constraints with typed JSONB conte
 
 ## Public snapshot and availability
 
-Successful public reads are retained in the Next.js Data Cache (`published-portfolio-v1`). Publishing invalidates the `portfolio` tag using stale-while-revalidate: the next request triggers regeneration while visitors retain the previous complete result. Failed refreshes throw rather than overwrite the last successful cached value. Pages remain server rendered and use this shared cache.
+Successful public reads are retained in the Next.js Data Cache (`published-portfolio-v1`). Saving content expires the `portfolio` tag so the next public visit regenerates with the saved content. Public English/French pages and existing project details are pre-rendered and cached; normal visits do not repeat database reads or server rendering. They refresh at most hourly unless a CMS save invalidates them sooner. Metadata and page reads are deduplicated per render. Failed database refreshes throw rather than overwrite the cached data.
 
 The committed `src/data/portfolio.json` is a persistent, independent fallback for initial requests when Supabase is unavailable, paused, or not configured. It survives app restarts and deployments. To capture updated published content in this bundled fallback:
 
@@ -107,6 +117,19 @@ npm run snapshot
 ```
 
 The export uses the public key and published rows only, and replaces the file atomically after every query succeeds. Live published content refreshes automatically after CMS saves; updating the bundled fallback requires this export and deployment. The fallback contains text and asset references, not copies of remote Storage files. Previously unseen remote assets need Supabase to be available. A database outage during a cold cache can therefore show the last bundled version, while warm deployments retain the most recent cached public version.
+
+## Local speed and rendering
+
+`npm run dev` compiles routes as you first open them and is intended for editing. On this machine, compilation is noticeably slower than serving the completed application. For normal local use or a realistic speed check:
+
+```bash
+npm run build
+npm start
+```
+
+Stop the dev server first if it occupies port 3000. Rebuild after code changes. CMS content changes do not require a rebuild.
+
+Public sections render visibly in the initial HTML, even with JavaScript disabled. Scroll effects animate only a small movement; they never hide entire sections while waiting for hydration. The terminal is interactive immediately, its typing timer stops on completion, and reduced-motion preferences disable decorative movement. Locale-specific root layouts preserve the correct HTML language without forcing every public route into request-time rendering. Every section has its own full-width space and follows the configured order; Projects and Skills are never combined. Project cards show clearly labeled concept illustrations until you upload real screenshots. The hero emphasizes your name, backend specialization, education and availability.
 
 ## Deploy on Vercel Hobby
 
@@ -140,3 +163,9 @@ Live Supabase credentials are still required to validate provider-specific authe
 Semantic sections, form labels, visible focus states, a skip link, keyboard-operable Radix dialogs, native expandable details, responsive layouts, image dimensions, and reduced-motion support are included. Fonts are self-hosted. Metadata, canonical URLs, alternate-language links, JSON-LD, a generated social card, sitemap and robots rules are provided; admin routes are marked noindex. Dynamic asset authorization means managed images use their real browser URLs without a shared Next image cache that could accidentally retain private images.
 
 No Lighthouse score is claimed without a measured deployment audit. The written AgentFolio visual requirements were available during implementation; an actual reference screenshot was not included in the accessible attachments.
+
+## Local uploads and the request address
+
+Uploads and saves validate the browser Origin against the actual request Host (including its port), the request URL, or the explicitly configured `NEXT_PUBLIC_SITE_URL`. This handles Next.js listening on `0.0.0.0` while you browse `localhost` or `127.0.0.1`. Unknown origins and cross-site requests remain blocked; forwarded-host headers are not trusted. Behind a reverse proxy that rewrites Host, set `NEXT_PUBLIC_SITE_URL` to your public HTTPS origin. Rebuild/restart after code or environment changes. No database migration is needed for this fix.
+
+The editorial hero illustration is saved in `public/images/engineering-sculpture.png`. A profile photo uploaded in the dashboard replaces it in the hero. Project screenshots replace the corresponding illustrative cover; gallery images remain available on the project detail page.

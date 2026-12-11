@@ -39,23 +39,25 @@ export function ProjectCard({
         e.currentTarget.style.setProperty('--ry', '0deg');
       }}
     >
-      <Link
-        href={`/${locale}/projects/${field(project, 'slug')}`}
-        className="project-cover"
-        aria-label={`${t.caseStudy}: ${localized(project, 'title', locale)}`}
-      >
-        {field(project, 'cover') ? (
-          <Image
-            src={field(project, 'cover')}
-            alt={coverAlt || localized(project, 'title', locale)}
-            width={720}
-            height={400}
-            unoptimized
-          />
-        ) : (
-          <ProjectArt index={index} />
-        )}
-      </Link>
+      {
+        <Link
+          href={`/${locale}/projects/${field(project, 'slug')}`}
+          className="project-cover"
+          aria-label={`${t.caseStudy}: ${localized(project, 'title', locale)}`}
+        >
+          {field(project, 'cover') ? (
+            <Image
+              src={field(project, 'cover')}
+              alt={coverAlt || localized(project, 'title', locale)}
+              width={720}
+              height={400}
+              unoptimized
+            />
+          ) : (
+            <ProjectArt index={index} />
+          )}
+        </Link>
+      }
       <div className="project-content">
         <div className="project-meta">
           <span className="eyebrow">{field(project, 'category')}</span>

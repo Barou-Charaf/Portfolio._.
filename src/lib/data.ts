@@ -1,4 +1,5 @@
 import 'server-only';
+import { cache } from 'react';
 import { unstable_cache } from 'next/cache';
 import seed from '@/data/portfolio.json';
 import type { Portfolio } from './types';
@@ -38,14 +39,14 @@ const readLive = unstable_cache(
   ['published-portfolio-v1'],
   { revalidate: 3600, tags: ['portfolio'] },
 );
-export async function getPortfolio(): Promise<Portfolio> {
+export const getPortfolio = cache(async (): Promise<Portfolio> => {
   if (!configured()) return seed as Portfolio;
   try {
     return await readLive();
   } catch {
     return seed as Portfolio;
   }
-}
+});
 export function siteUrl() {
   return (process.env.NEXT_PUBLIC_SITE_URL || 'http://localhost:3000').replace(/\/$/, '');
 }

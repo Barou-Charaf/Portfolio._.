@@ -11,6 +11,7 @@ import {
 } from '@/lib/validation';
 import { checkOrigin, apiError } from '@/lib/admin-security';
 import { z } from 'zod';
+import { prepareMedia } from '@/lib/admin-media';
 type Context = { params: Promise<{ resource: string }> };
 export async function GET(request: Request, { params }: Context) {
   try {
@@ -55,28 +56,16 @@ export async function POST(request: Request, { params }: Context) {
     if (resource === 'profiles' || resource === 'site_settings') {
       const data = (resource === 'profiles' ? profileSchema : settingsSchema).parse(body.data);
       const id = z.uuid().parse(body.id);
+      await prepareMedia(db, data, true, body);
       const { error } = await db.from(resource).upsert({ id, data });
       if (error) throw new Error('Could not save settings');
-      revalidateTag('portfolio', 'max');
+      revalidateTag('portfolio', { expire: 0 });
       return NextResponse.json({ ok: true });
     }
     const record = recordSchema.parse(body);
     if (resource === 'projects') record.data = projectDataSchema.parse(record.data);
     const dataSchema = resourceDataSchemas[resource];
     if (dataSchema) record.data = dataSchema.parse(record.data);
-    if (record.published && resource !== 'media') {
-      const ids = [
-        ...new Set(JSON.stringify(record.data).match(/(?<=\/api\/media\/)[a-f0-9-]{36}/g) || []),
-      ];
-      if (ids.length) {
-        const { data: mediaRows, error: mediaError } = await db
-          .from('media')
-          .select('id,published')
-          .in('id', ids);
-        if (mediaError || mediaRows?.length !== ids.length || mediaRows.some((m) => !m.published))
-          throw new Error('Publish all referenced media files before publishing this record.');
-      }
-    }
     // Media paths and MIME metadata are immutable after a verified upload.
     if (resource === 'media') {
       if (!record.id) throw new Error('Use the upload endpoint to add media');
@@ -104,9 +93,11 @@ export async function POST(request: Request, { params }: Context) {
         .select('data,published')
         .eq('id', match[1])
         .single();
-      if (!media || media.data.mime !== 'application/pdf' || !media.published)
-        throw new Error('Publish a PDF in the media library first');
+      if (!media || media.data.mime !== 'application/pdf')
+        throw new Error('Choose an uploaded PDF.');
     }
+    if (resource !== 'media')
+      await prepareMedia(db, record.data, record.published, body, resource === 'resumes');
     const { data, error } = await db.from(resource).upsert(record).select().single();
     if (error)
       throw new Error(
@@ -114,7 +105,7 @@ export async function POST(request: Request, { params }: Context) {
           ? 'This URL slug already exists. Choose a unique slug.'
           : 'Could not save record. Check required fields and relationships.',
       );
-    revalidateTag('portfolio', 'max');
+    revalidateTag('portfolio', { expire: 0 });
     return NextResponse.json({ data });
   } catch (e) {
     if (e instanceof z.ZodError)
@@ -158,7 +149,7 @@ export async function DELETE(request: Request, { params }: Context) {
     }
     const { error } = await db.from(resource).delete().eq('id', id);
     if (error) throw new Error('Could not delete record');
-    revalidateTag('portfolio', 'max');
+    revalidateTag('portfolio', { expire: 0 });
     return NextResponse.json({ ok: true });
   } catch (e) {
     return apiError(e);

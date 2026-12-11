@@ -24,7 +24,13 @@ export function Navigation({
     [query, setQuery] = useState(''),
     [theme, setTheme] = useState('dark'),
     [active, setActive] = useState('home');
-  const links = nav.filter((n) => n === 'home' || sections.includes(n));
+  const links: (typeof nav)[number][] = [
+    'home',
+    ...sections.filter(
+      (section): section is Exclude<(typeof nav)[number], 'home'> =>
+        section !== 'home' && nav.some((item) => item === section),
+    ),
+  ];
   useEffect(() => {
     document.documentElement.lang = locale;
     const key = (e: KeyboardEvent) => {

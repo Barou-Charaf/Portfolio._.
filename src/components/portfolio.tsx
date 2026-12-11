@@ -6,16 +6,9 @@ import {
   Server,
   MapPin,
   GraduationCap,
-  BookOpen,
   Briefcase,
   ChevronDown,
   ChevronUp,
-  Terminal as TerminalIcon,
-  Leaf,
-  Database,
-  Container,
-  GitBranch,
-  Check,
   ExternalLink,
 } from 'lucide-react';
 import { Github, Linkedin } from '@/components/ui/brand-icons';
@@ -31,6 +24,7 @@ import { Projects } from './projects';
 import { Skills } from './skills';
 import { Architecture } from './architecture';
 import { Contact } from './contact';
+import { Gallery } from './gallery';
 export function SectionHeading({
   kicker,
   title,
@@ -61,64 +55,44 @@ export function PortfolioPage({ data, locale }: { data: Portfolio; locale: Local
       <section id="about" className="section">
         <Reveal>
           <SectionHeading kicker={t.aboutLabel} title={t.aboutTitle} description={t.aboutDesc} />
-          <div className="bento">
-            <article className="bento-intro panel">
-              <div className="panel-icon">
-                <Code2 size={22} />
-              </div>
-              <h3>
-                {locale === 'fr'
-                  ? 'Une approche centrée sur le backend.'
-                  : 'A backend-first mindset.'}
-              </h3>
-              <p className="profile-headline">{locale === 'fr' ? p.headline_fr : p.headline}</p>
+          <div className="about-editorial">
+            <div className="about-biography">
+              <p className="about-lead">{locale === 'fr' ? p.headline_fr : p.headline}</p>
               <p>{locale === 'fr' ? p.biography_fr : p.biography}</p>
-              <div className="bento-foot">
-                <span className="badge">Java</span>
-                <span className="badge">Spring Boot</span>
-                <span className="badge">Microservices</span>
-              </div>
-            </article>
-            <article className="panel bento-location">
-              <MapPin size={22} className="accent" />
-              <div className="map-art" aria-hidden="true">
-                ⌖<i />
-                <i />
-                <i />
-              </div>
-              <h3>{p.location}</h3>
-              <p>{t.languages}</p>
-            </article>
-            <article className="panel">
-              <GraduationCap size={22} className="accent" />
-              <h3>{data.education[0] ? field(data.education[0], 'organization') : 'GLSID'}</h3>
-              <p>{data.education[0] ? localized(data.education[0], 'description', locale) : ''}</p>
-            </article>
-            <article className="panel">
-              <BookOpen size={22} className="accent" />
-              <h3>{t.current}</h3>
-              <p>
-                Spring AI · MCP · Event Sourcing
-                <br />
-                Cloud & distributed architectures
-              </p>
-            </article>
-            <article className="panel bento-goal">
-              <Server size={22} className="accent" />
+              <a className="text-link" href="#experience">
+                {locale === 'fr' ? 'Découvrir mon parcours' : 'Explore my experience'}{' '}
+                <ExternalLink size={15} />
+              </a>
+            </div>
+            <div className="about-facts">
               <div>
-                <h3>
-                  {locale === 'fr'
-                    ? 'Des systèmes fiables. Une progression continue.'
-                    : 'Reliable systems. Continuous growth.'}
-                </h3>
-                <p>{locale === 'fr' ? p.objectives_fr : p.objectives}</p>
+                <MapPin size={20} />
+                <span>
+                  <small>{locale === 'fr' ? 'Basé à' : 'Based in'}</small>
+                  <strong>{p.location}</strong>
+                  <p>{t.languages}</p>
+                </span>
               </div>
-            </article>
-            {p.portrait && (
-              <article className="panel">
-                <Image src={p.portrait} width={300} height={300} alt={p.name} unoptimized />
-              </article>
-            )}
+              <div>
+                <Server size={20} />
+                <span>
+                  <small>{locale === 'fr' ? 'Mon objectif' : 'What I’m working toward'}</small>
+                  <p>{locale === 'fr' ? p.objectives_fr : p.objectives}</p>
+                </span>
+              </div>
+              <div>
+                <GraduationCap size={20} />
+                <span>
+                  <small>{locale === 'fr' ? 'Formation' : 'Education'}</small>
+                  <strong>
+                    {data.education[0] ? field(data.education[0], 'organization') : 'GLSID'}
+                  </strong>
+                  <p>
+                    {data.education[0] ? localized(data.education[0], 'description', locale) : ''}
+                  </p>
+                </span>
+              </div>
+            </div>
           </div>
         </Reveal>
       </section>
@@ -140,6 +114,15 @@ export function PortfolioPage({ data, locale }: { data: Portfolio; locale: Local
             description={t.architectureDesc}
           />
           <Architecture locale={locale} />
+          <details className="technical-console">
+            <summary>
+              {locale === 'fr'
+                ? 'Explorer le terminal interactif'
+                : 'Explore the interactive terminal'}{' '}
+              <ChevronDown size={17} />
+            </summary>
+            <Terminal profile={p} />
+          </details>
         </Reveal>
       </section>
     ),
@@ -191,6 +174,15 @@ export function PortfolioPage({ data, locale }: { data: Portfolio; locale: Local
                       </span>
                     ))}
                   </div>
+                  {strings(r.data.gallery).length > 0 && (
+                    <Gallery
+                      images={strings(r.data.gallery)}
+                      title={localized(r, 'title', locale)}
+                      alts={Object.fromEntries(
+                        data.media.map((m) => [field(m, 'url'), field(m, 'alt')]),
+                      )}
+                    />
+                  )}
                 </div>
               </details>
             ))}
@@ -290,7 +282,7 @@ export function PortfolioPage({ data, locale }: { data: Portfolio; locale: Local
   return (
     <>
       <Navigation locale={locale} resume={cv} sections={data.settings.sections} />
-      <main>
+      <main className="portfolio-main">
         <section id="home" className="hero">
           <Ambient />
           <div className="container hero-content">
@@ -307,44 +299,21 @@ export function PortfolioPage({ data, locale }: { data: Portfolio; locale: Local
                   </span>
                 </div>
               )}
-              <p className="hero-greeting">
-                {t.hello} <strong>{p.name}.</strong>
-                <span className="wave" aria-hidden="true">
-                  ✦
-                </span>
+              <p className="hero-eyebrow">
+                {locale === 'fr' ? 'PORTFOLIO · GÉNIE LOGICIEL' : 'SOFTWARE ENGINEERING PORTFOLIO'}
               </p>
               <h1>
-                {t.hero}
-                <br />
-                <span>{t.heroAccent}</span>
+                {p.name}
+                <span>{locale === 'fr' ? 'Développeur backend.' : 'Backend developer.'}</span>
               </h1>
-              <div className="role-line">
-                <span className="mono">&lt;</span>
-                <span className="role-rotator">
-                  <span>
-                    {(locale === 'fr'
-                      ? [
-                          'Développeur Backend',
-                          'Java & Spring Boot',
-                          'Étudiant en génie logiciel',
-                          'Systèmes distribués',
-                          'Passionné de DevOps',
-                        ]
-                      : [
-                          'Backend Developer',
-                          'Java & Spring Boot Developer',
-                          'Software Engineering Student',
-                          'Distributed Systems Enthusiast',
-                          'DevOps Enthusiast',
-                        ]
-                    ).map((role) => (
-                      <span key={role}>{role}</span>
-                    ))}
-                  </span>
-                </span>
-                <span className="mono">/&gt;</span>
-              </div>
               <p className="hero-description">{t.intro}</p>
+              <div className="hero-stack badges">
+                {['Java', 'Spring Boot', 'TypeScript', 'React', 'Docker'].map((tech) => (
+                  <span className="badge" key={tech}>
+                    {tech}
+                  </span>
+                ))}
+              </div>
               <div className="hero-ctas">
                 <Button asChild>
                   <a href="#projects">
@@ -383,48 +352,43 @@ export function PortfolioPage({ data, locale }: { data: Portfolio; locale: Local
                 </span>
               </div>
             </div>
-            <div className="hero-terminal">
-              <Terminal profile={p} />
-              <div className="terminal-caption">
-                <span>
-                  <TerminalIcon size={13} /> {t.technical}
+            <div className="hero-visual">
+              <div className={`hero-artwork ${p.portrait ? 'has-portrait' : ''}`}>
+                <Image
+                  src={p.portrait || '/images/engineering-sculpture.png'}
+                  width={1448}
+                  height={1086}
+                  alt={p.portrait ? p.name : ''}
+                  priority
+                  unoptimized={Boolean(p.portrait)}
+                  sizes="(max-width: 760px) 100vw, 48vw"
+                />
+              </div>
+              <div className="hero-identity">
+                <span className="identity-monogram">
+                  CB
+                  <span />
                 </span>
-                <span>
-                  <Check size={12} />{' '}
-                  {locale === 'fr' ? 'Toujours en construction' : 'Always building'}
-                </span>
+                <div>
+                  <strong>
+                    {locale === 'fr'
+                      ? 'Backend. Systèmes. Interfaces.'
+                      : 'Backend. Systems. Interfaces.'}
+                  </strong>
+                  <p>Java / Spring Boot / React</p>
+                </div>
               </div>
             </div>
           </div>
-          <div className="container hero-bottom">
-            <div className="hero-tech">
-              <span className="mono">{locale === 'fr' ? 'CONÇU AVEC' : 'BUILDING WITH'}</span>
-              {[
-                [Code2, 'Java'],
-                [Leaf, 'Spring Boot'],
-                [Database, 'PostgreSQL'],
-                [Container, 'Docker'],
-                [GitBranch, 'Git'],
-              ].map(([Icon, name]) => {
-                const I = Icon as typeof Code2;
-                return (
-                  <span key={String(name)}>
-                    <I size={16} />
-                    {String(name)}
-                  </span>
-                );
-              })}
-            </div>
-            <a href="#about" className="scroll-link">
-              {t.scroll}
-              <ChevronDown size={14} />
-            </a>
-          </div>
         </section>
-        <div className="container">
-          {data.settings.sections.map((s) => (
-            <div key={s}>{sections[s]}</div>
-          ))}
+        <div className="container portfolio-sections">
+          {data.settings.sections
+            .filter((s) => sections[s])
+            .map((s) => (
+              <div key={s} className={`portfolio-section section-${s}`}>
+                {sections[s]}
+              </div>
+            ))}
         </div>
       </main>
       <footer className="footer">

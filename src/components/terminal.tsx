@@ -1,5 +1,5 @@
 'use client';
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Terminal as TerminalIcon } from 'lucide-react';
 import type { Profile } from '@/lib/types';
 export function Terminal({ profile }: { profile: Profile }) {
@@ -17,16 +17,25 @@ export function Terminal({ profile }: { profile: Profile }) {
         : 'Building and exploring new systems.',
     },
   ];
-  const [typed, setTyped] = useState(0),
+  const [typed, setTyped] = useState(6),
     [input, setInput] = useState(''),
     [history, setHistory] = useState<{ command: string; output: string }[]>([]);
+  const output = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    if (output.current) output.current.scrollTop = output.current.scrollHeight;
+  }, [history]);
   const total = lines.reduce((n, l) => n + l.command.length + l.output.length + 5, 0);
   useEffect(() => {
     if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
       const id = setTimeout(() => setTyped(total), 0);
       return () => clearTimeout(id);
     }
-    const timer = setInterval(() => setTyped((n) => Math.min(n + 2, total)), 22);
+    let current = 6;
+    const timer = setInterval(() => {
+      current = Math.min(current + 4, total);
+      setTyped(current);
+      if (current >= total) clearInterval(timer);
+    }, 30);
     return () => clearInterval(timer);
   }, [total]);
   let remaining = typed;
@@ -61,7 +70,7 @@ export function Terminal({ profile }: { profile: Profile }) {
         <span>charaf@portfolio: ~</span>
         <TerminalIcon size={14} />
       </div>
-      <div className="terminal-body">
+      <div className="terminal-body" ref={output}>
         {lines.map((line, i) => {
           const length = line.command.length + line.output.length + 5;
           const chars = Math.max(0, remaining);
@@ -80,11 +89,13 @@ export function Terminal({ profile }: { profile: Profile }) {
             </div>
           ) : null;
         })}
-        {typed >= total && (
+        {
           <>
-            <div className="terminal-ready">
-              <span>✓</span> All systems ready. Let’s build something.
-            </div>
+            {typed >= total && (
+              <div className="terminal-ready">
+                <span>✓</span> All systems ready. Let’s build something.
+              </div>
+            )}
             {history.map((line, i) => (
               <div className="terminal-block" key={i}>
                 <p>
@@ -93,22 +104,22 @@ export function Terminal({ profile }: { profile: Profile }) {
                 <pre>{line.output}</pre>
               </div>
             ))}
-            <form onSubmit={execute} className="terminal-input">
-              <span className="prompt">❯</span>
-              <input
-                value={input}
-                onChange={(e) => setInput(e.target.value)}
-                aria-label="Terminal command"
-                placeholder="Try help"
-                spellCheck={false}
-                autoComplete="off"
-                maxLength={100}
-              />
-              <span className="cursor" />
-            </form>
           </>
-        )}
+        }
       </div>
+      <form onSubmit={execute} className="terminal-input">
+        <span className="prompt">❯</span>
+        <input
+          value={input}
+          onChange={(e) => setInput(e.target.value)}
+          aria-label="Terminal command"
+          placeholder="Try help"
+          spellCheck={false}
+          autoComplete="off"
+          maxLength={100}
+        />
+        <span className="cursor" />
+      </form>
       <div className="terminal-footer">
         <span>
           <i className="status-dot" /> interactive session

@@ -68,6 +68,7 @@ export const editorFields: Partial<Record<Resource, EditorField[]>> = {
     { key: 'project', label: 'Project' },
     tech,
     { key: 'logo', label: 'Company logo', type: 'asset' },
+    { key: 'gallery', label: 'Experience photos & screenshots', type: 'gallery' },
   ],
   education: [
     organization,

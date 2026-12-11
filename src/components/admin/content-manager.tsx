@@ -1,6 +1,8 @@
 'use client';
 import { useCallback, useEffect, useState } from 'react';
 import Image from 'next/image';
+import { AssetField } from './asset-field';
+import { uploadFile } from '@/lib/upload';
 import ReactMarkdown from 'react-markdown';
 import {
   Plus,
@@ -51,25 +53,6 @@ async function api(resource: string, method = 'GET', body?: unknown) {
   if (!response.ok) throw new Error(result.error || 'Request failed');
   return result.data;
 }
-async function compressImage(file: File): Promise<File> {
-  if (!['image/jpeg', 'image/png', 'image/webp'].includes(file.type)) return file;
-  const bitmap = await createImageBitmap(file);
-  try {
-    const scale = Math.min(1, 2000 / Math.max(bitmap.width, bitmap.height));
-    const canvas = document.createElement('canvas');
-    canvas.width = Math.round(bitmap.width * scale);
-    canvas.height = Math.round(bitmap.height * scale);
-    canvas.getContext('2d')!.drawImage(bitmap, 0, 0, canvas.width, canvas.height);
-    const blob = await new Promise<Blob | null>((resolve) =>
-      canvas.toBlob(resolve, 'image/webp', 0.86),
-    );
-    return blob && blob.size < file.size
-      ? new File([blob], file.name.replace(/\.[^.]+$/, '.webp'), { type: 'image/webp' })
-      : file;
-  } finally {
-    bitmap.close();
-  }
-}
 export function ContentManager({
   resource,
   initialRows,
@@ -101,17 +84,24 @@ export function ContentManager({
   useEffect(() => {
     if (!editorOpen) return;
     let active = true;
-    Promise.all([
-      api('media'),
-      api(resource === 'skills' ? 'skill_categories' : 'project_categories'),
-    ])
-      .then(([a, c]) => {
-        if (active) {
-          setAssets(a);
-          setCategories(c);
-        }
+    api('media')
+      .then((a) => {
+        if (active)
+          setAssets((current) => [
+            ...a,
+            ...current.filter((asset) => !a.some((saved: Row) => saved.id === asset.id)),
+          ]);
       })
-      .catch(() => {});
+      .catch(() => {
+        if (active)
+          setNotice('Could not load the media library. You can retry by reopening the editor.');
+      });
+    if (resource === 'projects' || resource === 'skills')
+      api(resource === 'skills' ? 'skill_categories' : 'project_categories')
+        .then((c) => {
+          if (active) setCategories(c);
+        })
+        .catch(() => {});
     return () => {
       active = false;
     };
@@ -151,6 +141,7 @@ export function ContentManager({
             data: {},
           },
     );
+    setNotice('');
     setTab('general');
   }
   function setData(key: string, value: unknown) {
@@ -162,7 +153,13 @@ export function ContentManager({
     setBusy(true);
     try {
       const { id, ...rest } = editing;
-      await api(resource, 'POST', id ? editing : rest);
+      await api(resource, 'POST', {
+        ...(id ? editing : rest),
+        publish_media: singleton || editing.published,
+        media_updates: assets
+          .filter((a) => JSON.stringify(editing.data).includes(`/api/media/${a.id}`))
+          .map((a) => ({ id: a.id, alt: String(a.data.alt || '') })),
+      });
       await refresh();
       setEditing(null);
       setNotice('Changes saved. Published content refreshes automatically.');
@@ -249,16 +246,7 @@ export function ContentManager({
     let count = 0;
     try {
       for (const raw of Array.from(files)) {
-        if (raw.size > 10 * 1024 * 1024)
-          throw new Error(`${raw.name}: original file exceeds 10 MB`);
-        const file = await compressImage(raw);
-        if (file.size > 4 * 1024 * 1024)
-          throw new Error(`${file.name}: file must be under 4 MB after compression`);
-        const form = new FormData();
-        form.set('file', file);
-        const response = await fetch('/api/admin/upload', { method: 'POST', body: form });
-        const result = await response.json();
-        if (!response.ok) throw new Error(result.error);
+        await uploadFile(raw);
         count++;
       }
       setNotice(
@@ -287,77 +275,25 @@ export function ContentManager({
         </label>
       );
     if (f.type === 'asset' || f.type === 'gallery') {
-      const selected = f.type === 'gallery' ? strings(value) : value ? [String(value)] : [];
       return (
-        <div className="form-field asset-field" key={f.key}>
-          <label htmlFor={shared.id}>{f.label}</label>
-          <select
-            {...shared}
-            value={f.type === 'gallery' ? '' : String(value || '')}
-            onChange={(e) =>
-              setData(
-                f.key,
-                f.type === 'gallery'
-                  ? [...selected, e.target.value].filter(Boolean)
-                  : e.target.value,
-              )
-            }
-          >
-            <option value="">{f.type === 'gallery' ? 'Add an image…' : 'No asset selected'}</option>
-            {assets
-              .filter((a) =>
-                resource === 'resumes'
-                  ? a.data.mime === 'application/pdf'
-                  : a.data.mime !== 'application/pdf',
-              )
-              .filter((a) => f.type !== 'gallery' || !selected.includes(field(a, 'url')))
-              .map((a) => (
-                <option key={a.id} value={field(a, 'url')}>
-                  {a.title}
-                  {a.published ? '' : ' (private)'}
-                </option>
-              ))}
-          </select>
-          {selected.map((url, i) => (
-            <div className="selected-asset" key={url + i}>
-              <a href={url} target="_blank" rel="noreferrer">
-                {assets.find((a) => field(a, 'url') === url)?.title || url}
-              </a>
-              {f.type === 'gallery' && (
-                <>
-                  <button
-                    type="button"
-                    aria-label="Move image up"
-                    disabled={i === 0}
-                    onClick={() => {
-                      const next = [...selected];
-                      [next[i - 1], next[i]] = [next[i], next[i - 1]];
-                      setData(f.key, next);
-                    }}
-                  >
-                    <ChevronUp size={15} />
-                  </button>
-                  <button
-                    type="button"
-                    aria-label="Remove image"
-                    onClick={() =>
-                      setData(
-                        f.key,
-                        selected.filter((_, j) => j !== i),
-                      )
-                    }
-                  >
-                    <X size={15} />
-                  </button>
-                </>
-              )}
-            </div>
-          ))}
-          <small>
-            {f.hint ||
-              'Upload files in Media library. Publish assets to make them visible to visitors.'}
-          </small>
-        </div>
+        <AssetField
+          key={f.key}
+          field={f}
+          value={value}
+          assets={assets}
+          pdf={resource === 'resumes'}
+          disabled={busy}
+          onChange={(value) => setData(f.key, value)}
+          onBusy={setBusy}
+          onUploaded={(asset) =>
+            setAssets((current) => [...current.filter((a) => a.id !== asset.id), asset])
+          }
+          onAlt={(id, alt) =>
+            setAssets((current) =>
+              current.map((a) => (a.id === id ? { ...a, data: { ...a.data, alt } } : a)),
+            )
+          }
+        />
       );
     }
     return (
@@ -716,12 +652,52 @@ export function ContentManager({
                     className={tab === 'details' ? 'selected' : ''}
                     onClick={() => setTab('details')}
                   >
-                    Content & media
+                    Content
+                  </button>
+                )}
+                {fields.some((f) => f.type === 'asset' || f.type === 'gallery') && (
+                  <button
+                    type="button"
+                    className={tab === 'images' ? 'selected' : ''}
+                    onClick={() => setTab('images')}
+                  >
+                    <ImageIcon size={15} /> Images & files
                   </button>
                 )}
               </div>
-              {singleton ? (
-                <div className="editor-fields">{fields.map(renderField)}</div>
+              {tab !== 'images' &&
+                fields.some((f) => f.type === 'asset' || f.type === 'gallery') && (
+                  <button
+                    type="button"
+                    className="editor-image-shortcut"
+                    onClick={() => setTab('images')}
+                  >
+                    <ImageIcon size={20} />
+                    <span>
+                      <strong>
+                        {resource === 'projects'
+                          ? 'Add project screenshots & cover'
+                          : resource === 'profiles'
+                            ? 'Add your profile photo'
+                            : 'Add images & files'}
+                      </strong>
+                      <small>Upload from your computer or choose from your library</small>
+                    </span>
+                    <Plus size={18} />
+                  </button>
+                )}
+              {tab === 'images' ? (
+                <div className="editor-fields">
+                  {fields
+                    .filter((f) => f.type === 'asset' || f.type === 'gallery')
+                    .map(renderField)}
+                </div>
+              ) : singleton ? (
+                <div className="editor-fields">
+                  {fields
+                    .filter((f) => f.type !== 'asset' && f.type !== 'gallery')
+                    .map(renderField)}
+                </div>
               ) : tab === 'general' ? (
                 <div className="editor-fields">
                   <label className="form-field">
@@ -779,14 +755,18 @@ export function ContentManager({
                   </label>
                 </div>
               ) : (
-                <div className="editor-fields">{fields.map(renderField)}</div>
+                <div className="editor-fields">
+                  {fields
+                    .filter((f) => f.type !== 'asset' && f.type !== 'gallery')
+                    .map(renderField)}
+                </div>
               )}
               <div className="editor-footer">
                 <p className="muted small">
                   {singleton
-                    ? 'Changes update your public portfolio.'
+                    ? 'Saving publishes your changes and selected files.'
                     : editing.published
-                      ? 'Visible to everyone when saved.'
+                      ? 'Saving publishes this record and its selected files.'
                       : 'Drafts are only visible to administrators.'}
                 </p>
                 <Button type="submit" disabled={busy}>
