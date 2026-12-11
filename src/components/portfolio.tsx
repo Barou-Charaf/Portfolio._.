@@ -26,6 +26,7 @@ import { Architecture } from './architecture';
 import { Contact } from './contact';
 import { Gallery } from './gallery';
 import { TechnologyBadge } from './ui/technology-badge';
+import { TypingHeading } from './typing-heading';
 export function SectionHeading({
   kicker,
   title,
@@ -41,7 +42,7 @@ export function SectionHeading({
         <span />
         {kicker}
       </p>
-      <h2>{title}</h2>
+      <TypingHeading text={title} />
       {description && <p className="muted">{description}</p>}
     </div>
   );
@@ -193,7 +194,7 @@ export function PortfolioPage({ data, locale }: { data: Portfolio; locale: Local
       <section id="education" className="section">
         <Reveal>
           <SectionHeading kicker={t.education} title={t.educationTitle} />
-          <div className="education-grid">
+          <div className="education-list">
             {data.education.map((r) => (
               <details key={r.id} className="panel education-card" open>
                 <summary>

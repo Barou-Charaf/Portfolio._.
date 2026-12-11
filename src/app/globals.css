@@ -1354,6 +1354,40 @@ details[open] .expand-icon {
   grid-template-columns: 1fr 1fr;
   gap: 18px;
 }
+.education-list {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 24px;
+}
+.typing-heading {
+  position: relative;
+}
+.typing-heading-layout {
+  display: block;
+  visibility: hidden;
+}
+.typing-heading-visual {
+  position: absolute;
+  inset: 0;
+}
+.typing-heading[data-typing='waiting'] .typing-heading-visual {
+  visibility: hidden;
+}
+.typing-heading[data-typing='typing'] .typing-heading-visual::after {
+  content: '';
+  display: inline-block;
+  width: 0;
+  height: 0.8em;
+  border-left: 2px solid var(--accent);
+  margin-left: 3px;
+  vertical-align: -0.03em;
+  animation: heading-caret 650ms step-end infinite;
+}
+@keyframes heading-caret {
+  50% {
+    opacity: 0;
+  }
+}
 .education-card summary {
   display: flex;
   align-items: center;

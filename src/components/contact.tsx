@@ -10,6 +10,7 @@ import { contactSchema } from '@/lib/validation';
 import { dict } from '@/lib/i18n';
 import type { Locale, Profile } from '@/lib/types';
 import { safeUrl } from '@/lib/utils';
+import { TypingHeading } from './typing-heading';
 export function Contact({ profile, locale }: { profile: Profile; locale: Locale }) {
   const t = dict(locale),
     [copied, setCopied] = useState(false),
@@ -68,7 +69,7 @@ export function Contact({ profile, locale }: { profile: Profile; locale: Locale 
         <p className="section-kicker">
           <span /> {t.contact}
         </p>
-        <h2>{t.contactTitle}</h2>
+        <TypingHeading text={t.contactTitle} />
         <p className="muted">{t.contactDesc}</p>
         <a href={`mailto:${profile.email}`} className="email-link">
           <Mail size={20} />
