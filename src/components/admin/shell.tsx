@@ -1,5 +1,5 @@
 'use client';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import {
@@ -45,6 +45,35 @@ const items = [
 export function AdminShell({ children, email }: { children: React.ReactNode; email: string }) {
   const [collapsed, setCollapsed] = useState(false);
   const path = usePathname();
+  const [unread, setUnread] = useState<number | null>(null);
+  useEffect(() => {
+    let controller: AbortController | undefined;
+    async function refreshUnread() {
+      controller?.abort();
+      controller = new AbortController();
+      try {
+        const response = await fetch('/api/admin/contact_messages?unread_count=1', {
+          cache: 'no-store',
+          signal: controller.signal,
+        });
+        if (!response.ok) return;
+        const result = await response.json();
+        if (typeof result.count === 'number') setUnread(result.count);
+      } catch {
+        /* Keep the last count when offline; retry on focus or the next interval. */
+      }
+    }
+    void refreshUnread();
+    const interval = window.setInterval(refreshUnread, 30000);
+    window.addEventListener('focus', refreshUnread);
+    window.addEventListener('portfolio:inbox-updated', refreshUnread);
+    return () => {
+      controller?.abort();
+      window.clearInterval(interval);
+      window.removeEventListener('focus', refreshUnread);
+      window.removeEventListener('portfolio:inbox-updated', refreshUnread);
+    };
+  }, [path]);
   return (
     <div className={`admin-shell ${collapsed ? 'sidebar-collapsed' : ''}`}>
       <aside className="admin-sidebar">
@@ -67,6 +96,11 @@ export function AdminShell({ children, email }: { children: React.ReactNode; ema
             >
               <Icon size={17} />
               <span className="sidebar-label">{label}</span>
+              {route === 'contact_messages' && unread !== null && unread > 0 && (
+                <span className="inbox-unread-count" aria-label={`${unread} unread messages`}>
+                  {unread > 99 ? '99+' : unread}
+                </span>
+              )}
             </Link>
           ))}
         </nav>

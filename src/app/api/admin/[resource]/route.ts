@@ -18,6 +18,14 @@ export async function GET(request: Request, { params }: Context) {
     const { db } = await requireAdmin();
     const { resource } = await params;
     if (!isResource(resource)) return NextResponse.json({ error: 'Not found' }, { status: 404 });
+    if (resource === 'contact_messages' && new URL(request.url).searchParams.has('unread_count')) {
+      const { count, error } = await db
+        .from('contact_messages')
+        .select('*', { count: 'exact', head: true })
+        .eq('status', 'unread');
+      if (error) throw new Error('Unable to load unread count.');
+      return NextResponse.json({ count: count ?? 0 }, { headers: { 'Cache-Control': 'no-store' } });
+    }
     const { data, error } = await db
       .from(resource)
       .select('*')

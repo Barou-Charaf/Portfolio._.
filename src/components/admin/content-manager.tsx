@@ -2,6 +2,7 @@
 import { useCallback, useEffect, useState } from 'react';
 import Image from 'next/image';
 import { AssetField } from './asset-field';
+import { ResumeManager } from './resume-manager';
 import { uploadFile } from '@/lib/upload';
 import ReactMarkdown from 'react-markdown';
 import {
@@ -174,6 +175,7 @@ export function ContentManager({
     setBusy(true);
     try {
       await api(`${resource}?id=${deleting.id}`, 'DELETE');
+      if (inbox) window.dispatchEvent(new Event('portfolio:inbox-updated'));
       await refresh();
       setDeleting(null);
       setNotice('Record deleted.');
@@ -231,6 +233,7 @@ export function ContentManager({
     setBusy(true);
     try {
       await api(resource, 'POST', { id: row.id, status });
+      window.dispatchEvent(new Event('portfolio:inbox-updated'));
       await refresh();
       setPreview((p) => (p?.id === row.id ? { ...p, status } : p));
       setNotice('Message updated.');
@@ -338,6 +341,7 @@ export function ContentManager({
       </label>
     );
   }
+  if (resource === 'resumes') return <ResumeManager rows={rows} initialError={initialError} />;
   return (
     <>
       <div className="admin-page-heading">
@@ -547,6 +551,7 @@ export function ContentManager({
                               <>
                                 <button
                                   title="Read message"
+                                  disabled={busy}
                                   onClick={() => {
                                     setPreview(r);
                                     if (r.status === 'unread') void messageStatus(r, 'read');
@@ -554,6 +559,17 @@ export function ContentManager({
                                 >
                                   <Mail size={15} />
                                 </button>
+                                {r.status === 'unread' && (
+                                  <button
+                                    type="button"
+                                    disabled={busy}
+                                    className="mark-message-read"
+                                    aria-label={`Mark message from ${r.name || r.email || 'sender'} as read`}
+                                    onClick={() => messageStatus(r, 'read')}
+                                  >
+                                    <Check size={15} /> Mark as read
+                                  </button>
+                                )}
                                 <button
                                   title="Archive"
                                   disabled={busy}

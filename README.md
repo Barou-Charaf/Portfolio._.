@@ -1,6 +1,6 @@
 # Charaf Barou · Engineering portfolio
 
-A bilingual Next.js App Router portfolio and private Supabase CMS. The public experience follows the requested charcoal / purple design system: `#08090B`, `#0D0E12`, `#111217`, `#8B5CF6`, `#A78BFA`, `#F5F5F5`, `#9CA3AF`, and `#24242E`. Geist and JetBrains Mono are served locally.
+A bilingual Next.js App Router portfolio and private Supabase CMS. The public experience follows the supplied dark and light references: charcoal `#0D0F10` with cream `#FFECC7` accents, and warm off-white `#F7F4EE` with near-black `#161615` accents. The private admin retains its existing purple identity. Geist and JetBrains Mono are served locally.
 
 ## Start locally
 
@@ -129,7 +129,7 @@ npm start
 
 Stop the dev server first if it occupies port 3000. Rebuild after code changes. CMS content changes do not require a rebuild.
 
-Public sections render visibly in the initial HTML, even with JavaScript disabled. Scroll effects animate only a small movement; they never hide entire sections while waiting for hydration. The terminal is interactive immediately, its typing timer stops on completion, and reduced-motion preferences disable decorative movement. Locale-specific root layouts preserve the correct HTML language without forcing every public route into request-time rendering. Every section has its own full-width space and follows the configured order; Projects and Skills are never combined. Project cards show clearly labeled concept illustrations until you upload real screenshots. The hero emphasizes your name, backend specialization, education and availability.
+Public sections render visibly in the initial HTML, even with JavaScript disabled. Scroll effects animate only a small movement; they never hide entire sections while waiting for hydration. The terminal is interactive immediately, its typing timer stops on completion, and reduced-motion preferences disable decorative movement. Locale-specific root layouts preserve the correct HTML language without forcing every public route into request-time rendering. Every section has its own full-width space and follows the configured order; Projects and Skills are never combined. Project cards show clearly labeled concept illustrations until you upload real screenshots. The hero presents your portrait, software developer identity, education, availability and contact links.
 
 ## Deploy on Vercel Hobby
 
@@ -162,10 +162,31 @@ Live Supabase credentials are still required to validate provider-specific authe
 
 Semantic sections, form labels, visible focus states, a skip link, keyboard-operable Radix dialogs, native expandable details, responsive layouts, image dimensions, and reduced-motion support are included. Fonts are self-hosted. Metadata, canonical URLs, alternate-language links, JSON-LD, a generated social card, sitemap and robots rules are provided; admin routes are marked noindex. Dynamic asset authorization means managed images use their real browser URLs without a shared Next image cache that could accidentally retain private images.
 
-No Lighthouse score is claimed without a measured deployment audit. The written AgentFolio visual requirements were available during implementation; an actual reference screenshot was not included in the accessible attachments.
+No Lighthouse score is claimed without a measured deployment audit. The public design follows the supplied charcoal and cream screenshots; the admin retains its previous visual identity.
 
 ## Local uploads and the request address
 
 Uploads and saves validate the browser Origin against the actual request Host (including its port), the request URL, or the explicitly configured `NEXT_PUBLIC_SITE_URL`. This handles Next.js listening on `0.0.0.0` while you browse `localhost` or `127.0.0.1`. Unknown origins and cross-site requests remain blocked; forwarded-host headers are not trusted. Behind a reverse proxy that rewrites Host, set `NEXT_PUBLIC_SITE_URL` to your public HTTPS origin. Rebuild/restart after code or environment changes. No database migration is needed for this fix.
 
-The editorial hero illustration is saved in `public/images/engineering-sculpture.png`. A profile photo uploaded in the dashboard replaces it in the hero. Project screenshots replace the corresponding illustrative cover; gallery images remain available on the project detail page.
+Project screenshots replace the corresponding illustrative cover; gallery images remain available on the project detail page. The hero uses the supplied portrait, with future dashboard portrait uploads taking precedence.
+
+### Public portfolio design (December 2026)
+
+The public English/French portfolio and project detail pages use the supplied charcoal/cream references: fixed side navigation, a compact section dock, a personal portrait, and consistent cards. Public-only styles live in `src/app/public-portfolio.css`; admin styles and forms are unchanged. Theme selection persists between visits. The mobile menu includes all sections, theme controls, and keyboard-search navigation (`Ctrl/Cmd K`). If no published CV exists, the CV section offers an email request rather than a broken download.
+
+The supplied portrait is at `public/images/charaf-barou-portrait.png`. A published profile portrait from the dashboard takes precedence, so future photo updates remain possible. Existing project covers, galleries, content, and ordering are preserved.
+
+### Real visitor counts
+
+The top bar counts distinct browsers since tracking starts, not concurrent users or a guaranteed count of individual people. An anonymous random browser ID is kept in localStorage; the server stores only its SHA-256 hash. Refreshing, switching languages, and opening project pages do not increment the same browser again. Clearing browser storage or using another browser counts again. No IP address, email, or browsing history is saved. If browser storage is blocked, the total is read without adding a new visitor. Known crawler user agents are not counted. This lightweight counter is not fraud-resistant analytics.
+
+- **Local use:** starts automatically with SQLite in `.data/visitors.sqlite`, which is excluded from Git. Counts survive restarts. No Supabase setup is needed for local visitor counts.
+- **Hosted use with Supabase:** run `supabase/migrations/202612140001_visitors.sql` once in your Supabase SQL Editor. Set `VISITOR_STORAGE=supabase` and your real `NEXT_PUBLIC_SITE_URL`. Existing server-side Supabase credentials are used; no browser database write permissions are added. Vercel/Netlify automatically select Supabase.
+- **Single self-hosted Node server:** optionally use `VISITOR_STORAGE=local` and `VISITOR_DB_PATH` pointing to persistent disk. Do not use this mode on ephemeral or multiple-instance hosting.
+- Local and hosted counts are separate. If the database is unavailable or its migration is missing, the top bar shows `—` rather than an invented count. Counter requests run after hydration and do not block the portfolio.
+
+The migration adds a separate statistics table and restricted server-only function. It does not change portfolio content, admin access, or existing tables.
+
+### English and French CV downloads
+
+The public CV section displays separate English and French downloads. **Admin → Resumes** has two independent PDF upload cards. Choose a file in the matching language card, enable its public download checkbox, and click **Save English CV** or **Save French CV**. Each card keeps its own file, visibility, and save status; replacing one version leaves the other unchanged. Missing published versions show “Coming soon”. Uploaded PDFs download through the existing protected media route.

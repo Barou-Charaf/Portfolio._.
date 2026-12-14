@@ -34,7 +34,7 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
   if (!['en', 'fr'].includes(locale)) notFound();
   const data = await getPortfolio();
   return (
-    <div style={{ '--accent': data.settings.accent } as React.CSSProperties}>
+    <div>
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{

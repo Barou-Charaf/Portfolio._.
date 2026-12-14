@@ -2,7 +2,9 @@ import Link from 'next/link';
 import Image from 'next/image';
 import {
   Download,
-  Code2,
+  ArrowRight,
+  ArrowUpRight,
+  Mail,
   Server,
   MapPin,
   GraduationCap,
@@ -18,7 +20,7 @@ import { dict } from '@/lib/i18n';
 import { safeUrl } from '@/lib/utils';
 import { Button } from './ui/button';
 import { Navigation } from './navigation';
-import { Ambient, Reveal } from './effects';
+import { Reveal } from './effects';
 import { Terminal } from './terminal';
 import { Projects } from './projects';
 import { Skills } from './skills';
@@ -26,7 +28,6 @@ import { Architecture } from './architecture';
 import { Contact } from './contact';
 import { Gallery } from './gallery';
 import { TechnologyBadge } from './ui/technology-badge';
-import { TypingHeading } from './typing-heading';
 export function SectionHeading({
   kicker,
   title,
@@ -42,7 +43,7 @@ export function SectionHeading({
         <span />
         {kicker}
       </p>
-      <TypingHeading text={title} />
+      <h2>{title}</h2>
       {description && <p className="muted">{description}</p>}
     </div>
   );
@@ -52,6 +53,7 @@ export function PortfolioPage({ data, locale }: { data: Portfolio; locale: Local
     t = dict(locale);
   const resume = data.resumes.find((r) => r.data.language === locale && r.data.active === true);
   const cv = resume ? field(resume, 'url') : undefined;
+  const cvDownload = cv ? `${cv}${cv.includes('?') ? '&' : '?'}download=${locale}` : undefined;
   const sections: Record<string, React.ReactNode> = {
     about: (
       <section id="about" className="section">
@@ -270,8 +272,8 @@ export function PortfolioPage({ data, locale }: { data: Portfolio; locale: Local
           {cv && (
             <Button asChild variant="outline" className="contact-resume">
               <a href={cv} target="_blank" rel="noreferrer">
-                <Download size={15} />
-                {t.resume}
+                <ExternalLink size={15} />
+                {locale === 'fr' ? 'Voir le CV' : 'View CV'}
               </a>
             </Button>
           )}
@@ -281,103 +283,144 @@ export function PortfolioPage({ data, locale }: { data: Portfolio; locale: Local
   };
   return (
     <>
-      <Navigation locale={locale} resume={cv} sections={data.settings.sections} />
+      <Navigation locale={locale} resume={cvDownload} sections={data.settings.sections} />
       <main className="portfolio-main">
-        <section id="home" className="hero">
-          <Ambient />
-          <div className="container hero-content">
-            <div className="hero-copy">
+        <div className="page-orbits" aria-hidden="true">
+          <span />
+          <span />
+          <span />
+          <span />
+          <span />
+        </div>
+        <section id="home" className="folio-hero">
+          <div className="hero-orbits" aria-hidden="true" />
+          <div className="hero-composition">
+            <div className="folio-hero-copy">
               {p.available && (
-                <div className="availability-pill">
-                  <i className="status-dot" />
+                <div className="folio-availability">
+                  <i />
                   {locale === 'fr' ? p.availability_fr : p.availability}
-                  <span>
-                    {new Date(p.internship_start + 'T12:00:00').toLocaleDateString(locale, {
-                      month: 'short',
-                      year: 'numeric',
-                    })}
-                  </span>
                 </div>
               )}
-              <p className="hero-eyebrow">
-                {locale === 'fr' ? 'PORTFOLIO · GÉNIE LOGICIEL' : 'SOFTWARE ENGINEERING PORTFOLIO'}
-              </p>
               <h1>
-                {p.name}
-                <span>{locale === 'fr' ? 'Développeur backend.' : 'Backend developer.'}</span>
+                <span className="sr-only">{p.name} — </span>
+                {locale === 'fr' ? (
+                  <>
+                    DÉVELOPPEUR
+                    <br />
+                    LOGICIEL
+                  </>
+                ) : (
+                  <>
+                    SOFTWARE
+                    <br />
+                    DEVELOPER
+                  </>
+                )}
               </h1>
-              <p className="hero-description">{t.intro}</p>
-              <div className="hero-stack badges">
-                {['Java', 'Spring Boot', 'TypeScript', 'React', 'Docker'].map((tech) => (
-                  <TechnologyBadge key={tech} name={tech} />
-                ))}
-              </div>
-              <div className="hero-ctas">
+              <p className="folio-intro">{t.intro}</p>
+              <div className="folio-hero-actions">
                 <Button asChild>
                   <a href="#projects">
-                    <Code2 size={17} />
-                    {t.viewProjects}
+                    {locale === 'fr' ? 'Explorer mes projets' : 'Explore My Projects'}
+                    <ArrowRight size={20} />
                   </a>
                 </Button>
-                {cv ? (
-                  <Button asChild variant="outline">
-                    <a href={cv} target="_blank" rel="noreferrer">
-                      <Download size={16} />
-                      {t.resume}
-                    </a>
-                  </Button>
-                ) : (
-                  <Button asChild variant="outline">
-                    <a href="#contact">{locale === 'fr' ? 'Échangeons' : 'Let’s connect'}</a>
-                  </Button>
-                )}
+                <Button asChild variant="outline">
+                  <a
+                    href={cvDownload || '#cv'}
+                    {...(cv ? { target: '_blank', rel: 'noreferrer' } : {})}
+                  >
+                    <Download size={19} />
+                    {t.resume}
+                    <ArrowRight size={19} />
+                  </a>
+                </Button>
               </div>
-              <div className="hero-socials">
+            </div>
+            <div className="folio-portrait">
+              <div className="portrait-backplate" aria-hidden="true" />
+              <svg
+                className="portrait-outline"
+                viewBox="0 0 440 500"
+                fill="none"
+                aria-hidden="true"
+              >
+                <path d="M375 125h24c20 0 29 14 29 31v137c0 17-5 24-18 33l-49 33H218l-68 81c-7 9-13 12-27 12H38c-20 0-30-10-30-30v-57c0-19 10-30 30-30h38" />
+              </svg>
+              <span className="portrait-square" aria-hidden="true" />
+              <div className="portrait-image">
+                <Image
+                  src={p.portrait || '/images/charaf-barou-portrait.png'}
+                  width={1254}
+                  height={1254}
+                  alt={p.name}
+                  priority
+                  sizes="(max-width: 760px) 85vw, (max-width: 1200px) 40vw, 26vw"
+                  unoptimized={Boolean(p.portrait)}
+                />
+              </div>
+              <p className="portrait-caption">
+                {p.name}
+                <span>
+                  {locale === 'fr' ? 'Génie logiciel · GLSID' : 'Software engineering · GLSID'}
+                </span>
+              </p>
+            </div>
+            <aside className="opportunity-card">
+              <a className="opportunity-heading" href="#contact">
+                <span>
+                  <i />
+                  {p.available
+                    ? locale === 'fr'
+                      ? 'Ouvert aux opportunités'
+                      : 'Open to Opportunities'
+                    : locale === 'fr'
+                      ? 'Restons en contact'
+                      : 'Let’s connect'}
+                </span>
+                <ArrowUpRight size={19} />
+              </a>
+              <h2>
+                {locale === 'fr' ? 'Stage PFE' : 'PFE Internship'} —{' '}
+                {new Date(p.internship_start + 'T12:00:00').toLocaleDateString(locale, {
+                  month: 'short',
+                  year: 'numeric',
+                })}
+              </h2>
+              <p>Backend · Java/Spring Boot · DevOps</p>
+              <div className="opportunity-links">
+                <span>
+                  <MapPin size={22} />
+                  <span>{p.location}</span>
+                </span>
+                <a href={`mailto:${p.email}`}>
+                  <Mail size={22} />
+                  <span>{p.email}</span>
+                </a>
                 {safeUrl(p.github) && (
-                  <a href={p.github} target="_blank" rel="noreferrer" aria-label="GitHub">
-                    <Github size={19} />
+                  <a href={p.github} target="_blank" rel="noreferrer">
+                    <Github size={22} />
+                    <span>{p.github.replace(/^https?:\/\/(www\.)?/, '')}</span>
+                    <ArrowUpRight size={15} />
                   </a>
                 )}
                 {safeUrl(p.linkedin) && (
-                  <a href={p.linkedin} target="_blank" rel="noreferrer" aria-label="LinkedIn">
-                    <Linkedin size={19} />
+                  <a href={p.linkedin} target="_blank" rel="noreferrer">
+                    <Linkedin size={22} />
+                    <span>LinkedIn · {p.name}</span>
+                    <ArrowUpRight size={15} />
                   </a>
                 )}
-                <span className="vertical-divider" />
-                <span>
-                  <MapPin size={14} />
-                  {t.location}
-                </span>
               </div>
-            </div>
-            <div className="hero-visual">
-              <div className={`hero-artwork ${p.portrait ? 'has-portrait' : ''}`}>
-                <Image
-                  src={p.portrait || '/images/engineering-sculpture.png'}
-                  width={1448}
-                  height={1086}
-                  alt={p.portrait ? p.name : ''}
-                  priority
-                  unoptimized={Boolean(p.portrait)}
-                  sizes="(max-width: 760px) 100vw, 48vw"
-                />
-              </div>
-              <div className="hero-identity">
-                <span className="identity-monogram">
-                  CB
-                  <span />
-                </span>
-                <div>
-                  <strong>
-                    {locale === 'fr'
-                      ? 'Backend. Systèmes. Interfaces.'
-                      : 'Backend. Systems. Interfaces.'}
-                  </strong>
-                  <p>Java / Spring Boot / React</p>
-                </div>
-              </div>
-            </div>
+            </aside>
           </div>
+          <a className="folio-scroll" href={`#${data.settings.sections[0] || 'projects'}`}>
+            <span />
+            {locale === 'fr' ? 'Découvrir' : 'Scroll Down'}
+            <ChevronDown size={17} />
+          </a>
+          <span className="hero-small-square" aria-hidden="true" />
         </section>
         <div className="container portfolio-sections">
           {data.settings.sections
@@ -387,15 +430,54 @@ export function PortfolioPage({ data, locale }: { data: Portfolio; locale: Local
                 {sections[s]}
               </div>
             ))}
+          <section id="cv" className="section folio-cv">
+            <div>
+              <p className="section-kicker">
+                <span />
+                CURRICULUM VITAE
+              </p>
+              <h2>
+                {locale === 'fr' ? 'Mon parcours, en un document.' : 'My experience, at a glance.'}
+              </h2>
+              <p className="muted">{locale === 'fr' ? p.headline_fr : p.headline}</p>
+            </div>
+            <div className="cv-downloads">
+              {(['en', 'fr'] as const).map((language) => {
+                const version = data.resumes.find(
+                  (record) =>
+                    record.published &&
+                    record.data.language === language &&
+                    record.data.active === true,
+                );
+                const url = version ? field(version, 'url') : '';
+                const label = language === 'en' ? 'English CV' : 'CV français';
+                return url ? (
+                  <Button key={language} asChild variant="outline">
+                    <a
+                      href={`${url}${url.includes('?') ? '&' : '?'}download=${language}`}
+                      download={`Charaf-Barou-CV_${language}.pdf`}
+                    >
+                      <Download size={19} />
+                      {locale === 'fr' ? 'Télécharger' : 'Download'} · {label}
+                    </a>
+                  </Button>
+                ) : (
+                  <Button key={language} variant="outline" disabled>
+                    <Download size={19} />
+                    {label} · {locale === 'fr' ? 'Bientôt disponible' : 'Coming soon'}
+                  </Button>
+                );
+              })}
+            </div>
+          </section>
         </div>
       </main>
       <footer className="footer">
         <div className="container footer-main">
           <Link href={`/${locale}`} className="brand">
-            <span className="brand-mark">
-              <Code2 size={18} />
+            <span className="folio-logo">
+              CB<span>.</span>
             </span>
-            charaf<span className="accent">.dev</span>
           </Link>
           <p>{t.footer}</p>
           <div>

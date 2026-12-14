@@ -56,7 +56,18 @@ export default async function Project({ params }: Props) {
   ];
   return (
     <>
-      <Navigation locale={locale} sections={data.settings.sections} />
+      <Navigation
+        locale={locale}
+        sections={data.settings.sections}
+        resume={
+          data.resumes.find((r) => r.data.language === locale && r.data.active === true)
+            ? field(
+                data.resumes.find((r) => r.data.language === locale && r.data.active === true)!,
+                'url',
+              )
+            : undefined
+        }
+      />
       <main className="container project-detail">
         <Link href={`/${locale}#projects`} className="back-link">
           <ChevronLeft size={16} />

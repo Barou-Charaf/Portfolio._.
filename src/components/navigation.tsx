@@ -2,12 +2,36 @@
 import Link from 'next/link';
 import { useEffect, useState } from 'react';
 import { usePathname } from 'next/navigation';
-import { Code2, Download, Menu, X, Sun, Moon, Search } from 'lucide-react';
+import {
+  Home,
+  LayoutGrid,
+  BriefcaseBusiness,
+  GraduationCap,
+  Layers,
+  UserRound,
+  FileText,
+  Mail,
+  Menu,
+  Sun,
+  Moon,
+  Search,
+  MessageSquare,
+  ArrowUpRight,
+} from 'lucide-react';
 import { Dialog, DialogContent } from '@/components/ui/dialog';
-import { Button } from '@/components/ui/button';
+import { VisitorCount } from './visitor-count';
 import { dict } from '@/lib/i18n';
 import type { Locale } from '@/lib/types';
-const nav = ['home', 'about', 'experience', 'projects', 'skills', 'education', 'contact'] as const;
+const items = [
+  { id: 'home', icon: Home },
+  { id: 'projects', icon: LayoutGrid },
+  { id: 'experience', icon: BriefcaseBusiness },
+  { id: 'education', icon: GraduationCap },
+  { id: 'skills', icon: Layers },
+  { id: 'about', icon: UserRound },
+  { id: 'cv', icon: FileText },
+  { id: 'contact', icon: Mail },
+] as const;
 export function Navigation({
   locale,
   resume,
@@ -19,123 +43,140 @@ export function Navigation({
 }) {
   const t = dict(locale),
     path = usePathname();
-  const [mobile, setMobile] = useState(false),
-    [command, setCommand] = useState(false),
+  const [menu, setMenu] = useState(false),
     [query, setQuery] = useState(''),
-    [theme, setTheme] = useState('dark'),
     [active, setActive] = useState('home');
-  const links: (typeof nav)[number][] = [
-    'home',
-    ...sections.filter(
-      (section): section is Exclude<(typeof nav)[number], 'home'> =>
-        section !== 'home' && nav.some((item) => item === section),
-    ),
-  ];
+  const current = path.includes('/projects/') ? 'projects' : active;
+  const links = items.filter((n) => ['home', 'cv'].includes(n.id) || sections.includes(n.id));
+  const label = (id: (typeof items)[number]['id']) =>
+    id === 'cv'
+      ? 'CV'
+      : id === 'skills'
+        ? locale === 'fr'
+          ? 'Technologies'
+          : 'Technologies'
+        : id === 'education'
+          ? locale === 'fr'
+            ? 'Études'
+            : 'Studies'
+          : t[id];
+  const href = (id: (typeof items)[number]['id']) =>
+    id === 'cv' && resume ? resume : `/${locale}#${id}`;
   useEffect(() => {
-    document.documentElement.lang = locale;
     const key = (e: KeyboardEvent) => {
       if ((e.metaKey || e.ctrlKey) && e.key === 'k') {
         e.preventDefault();
-        setCommand((o) => !o);
+        setMenu((v) => !v);
       }
     };
     window.addEventListener('keydown', key);
     const observer = new IntersectionObserver(
-      (entries) =>
+      (entries) => {
         entries.forEach((entry) => {
           if (entry.isIntersecting) setActive(entry.target.id);
-        }),
-      { rootMargin: '-10% 0px -60% 0px' },
+        });
+      },
+      { rootMargin: '-12% 0px -60% 0px' },
     );
     document.querySelectorAll('section[id]').forEach((s) => observer.observe(s));
     return () => {
       window.removeEventListener('keydown', key);
       observer.disconnect();
     };
-  }, [locale, path]);
-  function toggleTheme() {
-    const next = document.documentElement.dataset.theme === 'light' ? 'dark' : 'light';
-    setTheme(next);
-    document.documentElement.dataset.theme = next;
-    localStorage.setItem('theme', next);
+  }, [path]);
+  function theme(value: string) {
+    document.documentElement.dataset.theme = value;
+    try {
+      localStorage.setItem('theme', value);
+    } catch {
+      /* Theme still works with storage disabled. */
+    }
   }
+  const themeControl = (
+    <div className="folio-theme" role="group" aria-label={t.theme}>
+      <button
+        className="theme-light"
+        onClick={() => theme('light')}
+        aria-label={locale === 'fr' ? 'Thème clair' : 'Light theme'}
+      >
+        <Sun size={20} />
+      </button>
+      <button
+        className="theme-dark"
+        onClick={() => theme('dark')}
+        aria-label={locale === 'fr' ? 'Thème sombre' : 'Dark theme'}
+      >
+        <Moon size={20} />
+      </button>
+    </div>
+  );
   return (
     <>
-      <header className="header">
-        <div className="nav-wrap">
-          <Link href={`/${locale}`} className="brand" aria-label="Charaf Barou home">
-            <span className="brand-mark">
-              <Code2 size={20} />
-            </span>
-            charaf<span className="accent">.dev</span>
-          </Link>
-          <nav className="desktop-nav" aria-label="Main navigation">
-            {links.map((n) => (
-              <Link
-                key={n}
-                href={`/${locale}#${n}`}
-                className={active === n ? 'nav-link active' : 'nav-link'}
-              >
-                {t[n]}
-              </Link>
-            ))}
-          </nav>
-          <div className="nav-actions">
-            <button
-              className="icon-button command-toggle"
-              onClick={() => setCommand(true)}
-              aria-label={t.command}
-            >
-              <Search size={16} />
-            </button>
-            <button className="icon-button" onClick={toggleTheme} aria-label={t.theme}>
-              {theme === 'light' ? <Moon size={17} /> : <Sun size={17} />}
-            </button>
+      <aside className="folio-sidebar">
+        <Link href={`/${locale}`} className="folio-logo" aria-label="Charaf Barou home">
+          CB<span>.</span>
+        </Link>
+        <nav aria-label="Main navigation">
+          {links.map((n) => (
             <Link
-              className="language-switch"
-              href={path.replace(/^\/(en|fr)/, locale === 'en' ? '/fr' : '/en')}
-              hrefLang={locale === 'en' ? 'fr' : 'en'}
+              key={n.id}
+              href={href(n.id)}
+              className={current === n.id ? 'selected' : ''}
+              aria-current={current === n.id ? 'location' : undefined}
             >
-              {locale === 'en' ? 'FR' : 'EN'}
+              <n.icon size={21} />
+              <span>{label(n.id)}</span>
             </Link>
-            {resume && (
-              <Button asChild variant="outline" size="sm" className="nav-resume">
-                <a href={resume} target="_blank" rel="noreferrer">
-                  <Download size={14} />
-                  {t.resume}
-                </a>
-              </Button>
-            )}
-            <button
-              className="icon-button mobile-toggle"
-              aria-label="Toggle navigation"
-              aria-expanded={mobile}
-              onClick={() => setMobile(!mobile)}
-            >
-              {mobile ? <X /> : <Menu />}
-            </button>
-          </div>
-        </div>
-        {mobile && (
-          <nav className="mobile-nav" aria-label="Mobile navigation">
-            {links.map((n) => (
-              <Link onClick={() => setMobile(false)} key={n} href={`/${locale}#${n}`}>
-                {t[n]}
-              </Link>
-            ))}
-            <button
-              onClick={() => {
-                setMobile(false);
-                setCommand(true);
-              }}
-            >
-              {t.command} <kbd>Ctrl K</kbd>
-            </button>
-          </nav>
-        )}
+          ))}
+        </nav>
+        {themeControl}
+      </aside>
+      <header className="folio-topbar">
+        <Link href={`/${locale}`} className="folio-logo mobile-logo" aria-label="Charaf Barou home">
+          CB<span>.</span>
+        </Link>
+        <VisitorCount locale={locale} />
+        <span className="topbar-divider" />
+        <Link href={`/${locale}#contact`} className="message-link">
+          <MessageSquare size={18} />
+          <span>{locale === 'fr' ? 'MESSAGE' : 'MESSAGES'}</span>
+        </Link>
+        <Link
+          className="folio-language"
+          href={path.replace(/^\/(en|fr)/, locale === 'en' ? '/fr' : '/en')}
+          hrefLang={locale === 'en' ? 'fr' : 'en'}
+        >
+          {locale === 'en' ? 'FR' : 'EN'}
+        </Link>
+        <button
+          className="folio-menu-button"
+          aria-label={t.command}
+          aria-expanded={menu}
+          onClick={() => setMenu(true)}
+        >
+          <Menu size={26} />
+        </button>
       </header>
-      <Dialog open={command} onOpenChange={setCommand}>
-        <DialogContent title={t.command}>
+      <nav
+        className="folio-dock"
+        aria-label={locale === 'fr' ? 'Navigation rapide' : 'Section shortcuts'}
+      >
+        {links
+          .filter((n) => n.id !== 'about')
+          .map((n) => (
+            <Link
+              key={n.id}
+              href={href(n.id)}
+              className={`${current === n.id ? 'selected' : ''} dock-${n.id}`}
+              aria-current={current === n.id ? 'location' : undefined}
+            >
+              <n.icon size={21} />
+              <span>{label(n.id)}</span>
+            </Link>
+          ))}
+      </nav>
+      <Dialog open={menu} onOpenChange={setMenu}>
+        <DialogContent title={t.command} className="folio-menu">
           <div className="search-box command-search">
             <Search size={18} />
             <input
@@ -148,13 +189,18 @@ export function Navigation({
           </div>
           <div className="command-links">
             {links
-              .filter((n) => t[n].toLowerCase().includes(query.toLowerCase()))
+              .filter((n) => label(n.id).toLowerCase().includes(query.toLowerCase()))
               .map((n) => (
-                <Link onClick={() => setCommand(false)} href={`/${locale}#${n}`} key={n}>
-                  <span>{t[n]}</span>
-                  <span className="mono muted">#{n}</span>
+                <Link onClick={() => setMenu(false)} href={href(n.id)} key={n.id}>
+                  <n.icon size={19} />
+                  <span>{label(n.id)}</span>
+                  <ArrowUpRight size={16} />
                 </Link>
               ))}
+          </div>
+          <div className="menu-preferences">
+            <span>{t.theme}</span>
+            {themeControl}
           </div>
         </DialogContent>
       </Dialog>

@@ -15,3 +15,10 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 Upgrade reminders emitted by this project's installed Next.js CLI during `next dev` or `next build` are part of the `experimental.agentUpgrade` workflow. Follow these reminders' instructions while respecting user instructions declining upgrades.
 
 <!-- END:nextjs-agent-upgrade -->
+
+## Local server cleanup
+
+After finishing requested changes and verification, stop any portfolio development,
+production preview, or test servers started for the task. Verify they are stopped
+before the final reply. Leave a portfolio server running only if the user explicitly
+asks for it. Do not stop servers belonging to other projects.

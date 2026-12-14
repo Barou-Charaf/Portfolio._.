@@ -4077,3 +4077,35 @@ td > small {
     font-size: 12px;
   }
 }
+
+.admin-sidebar nav a {
+  position: relative;
+}
+.admin-sidebar .inbox-unread-count {
+  margin-left: auto;
+  background: var(--accent);
+  color: #fff;
+  border-radius: 999px;
+  min-width: 22px;
+  padding: 2px 6px;
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 18px;
+  text-align: center;
+}
+.sidebar-collapsed .admin-sidebar .inbox-unread-count {
+  position: absolute;
+  top: -3px;
+  right: 0;
+  min-width: 18px;
+  padding: 0 4px;
+  font-size: 10px;
+}
+
+.table-actions > button.mark-message-read {
+  width: auto;
+  padding: 0 8px;
+  gap: 5px;
+  white-space: nowrap;
+  border: 1px solid var(--border);
+}

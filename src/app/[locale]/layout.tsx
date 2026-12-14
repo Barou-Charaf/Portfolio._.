@@ -1,5 +1,6 @@
 import { notFound } from 'next/navigation';
 import DocumentLayout from '@/components/document-layout';
+import '@/app/public-portfolio.css';
 export { metadata } from '@/components/document-layout';
 export const revalidate = 3600;
 export function generateStaticParams() {
@@ -14,5 +15,9 @@ export default async function LocaleLayout({
 }) {
   const { locale } = await params;
   if (!['en', 'fr'].includes(locale)) notFound();
-  return <DocumentLayout locale={locale}>{children}</DocumentLayout>;
+  return (
+    <DocumentLayout locale={locale}>
+      <div className="public-portfolio">{children}</div>
+    </DocumentLayout>
+  );
 }

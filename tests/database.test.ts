@@ -103,6 +103,23 @@ describe.sequential('real PostgreSQL authorization policies', () => {
     );
     expect(active.rows).toEqual([{ title: 'English two' }, { title: 'French one' }]);
   });
+  it('keeps the French CV unchanged when replacing the English PDF', async () => {
+    await role('authenticated', admin);
+    const before = await db.query(
+      "select id, data, published from public.resumes where data->>'language'='fr'",
+    );
+    await db.exec(`update public.resumes set published=true,
+      data=jsonb_set(data,'{url}','"/api/media/33333333-3333-4333-8333-333333333333"'::jsonb)
+      where title='English two'`);
+    const after = await db.query(
+      "select id, data, published from public.resumes where data->>'language'='fr'",
+    );
+    expect(after.rows).toEqual(before.rows);
+    const active = await db.query(
+      "select title from public.resumes where data->>'active'='true' order by title",
+    );
+    expect(active.rows).toEqual([{ title: 'English two' }, { title: 'French one' }]);
+  });
   it('enforces storage authorization', async () => {
     await role('authenticated', outsider);
     await expect(
