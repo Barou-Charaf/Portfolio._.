@@ -603,6 +603,11 @@ html[data-theme='light'] .public-portfolio .hero-orbits {
   transform: none;
 }
 .public-portfolio .project-cover {
+  --cover-surface: #232522;
+  --cover-glow: #ffecc712;
+  --cover-line: #ffecc70b;
+  --cover-ring: #ffecc70d;
+  --cover-shadow: #00000055;
   position: relative;
   isolation: isolate;
   display: grid;
@@ -610,10 +615,21 @@ html[data-theme='light'] .public-portfolio .hero-orbits {
   aspect-ratio: 16/9;
   border-bottom: 1px solid var(--border);
   background:
-    radial-gradient(ellipse at 12% 15%, #e4dfc9 0%, transparent 48%),
-    radial-gradient(ellipse at 92% 12%, #74b6b9 0%, transparent 50%),
-    radial-gradient(ellipse at 68% 110%, #244b84 0%, transparent 58%),
-    linear-gradient(135deg, #91aeb8, #557f9d 52%, #284d73);
+    radial-gradient(ellipse at 20% 15%, var(--cover-glow), transparent 70%),
+    linear-gradient(var(--cover-line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--cover-line) 1px, transparent 1px), var(--cover-surface);
+  background-size:
+    auto,
+    36px 36px,
+    36px 36px,
+    auto;
+}
+html[data-theme='light'] .public-portfolio .project-cover {
+  --cover-surface: #e7e1d6;
+  --cover-glow: #fffcf6b3;
+  --cover-line: #65584209;
+  --cover-ring: #7969510c;
+  --cover-shadow: #39312238;
 }
 .public-portfolio .project-cover::before,
 .public-portfolio .project-cover::after {
@@ -621,22 +637,18 @@ html[data-theme='light'] .public-portfolio .hero-orbits {
   position: absolute;
   z-index: -1;
   pointer-events: none;
-  width: 120%;
-  height: 65%;
+  width: 70%;
+  aspect-ratio: 1;
   border-radius: 50%;
-  transform: rotate(-24deg);
-  filter: blur(14px);
+  border: 28px solid var(--cover-ring);
 }
 .public-portfolio .project-cover::before {
   left: -35%;
-  bottom: -30%;
-  background: #164b8ab3;
-  box-shadow: 0 -18px 28px #8cd0d57a;
+  bottom: -65%;
 }
 .public-portfolio .project-cover::after {
-  right: -50%;
-  top: -35%;
-  border: 28px solid #d9e6ca63;
+  right: -30%;
+  top: -65%;
 }
 .public-portfolio .project-cover > .project-art {
   width: 100%;
@@ -650,25 +662,25 @@ html[data-theme='light'] .public-portfolio .hero-orbits {
   object-position: center;
   border-radius: 6px;
   box-shadow:
-    0 14px 28px #102d4052,
-    0 2px 7px #102d4033;
-  transform: scale(1);
+    0 14px 28px var(--cover-shadow),
+    0 2px 6px var(--cover-shadow);
+  transform: rotate(-2.5deg);
   transition:
     transform 0.4s ease,
     box-shadow 0.4s ease;
 }
 .public-portfolio .project-cover:focus-visible > img {
-  transform: scale(1.04);
+  transform: rotate(-0.5deg) scale(1.03);
   box-shadow:
-    0 18px 34px #102d4063,
-    0 3px 9px #102d4033;
+    0 18px 34px var(--cover-shadow),
+    0 3px 9px var(--cover-shadow);
 }
 @media (hover: hover) and (pointer: fine) {
   .public-portfolio .project-cover:hover > img {
-    transform: scale(1.04);
+    transform: rotate(-0.5deg) scale(1.03);
     box-shadow:
-      0 18px 34px #102d4063,
-      0 3px 9px #102d4033;
+      0 18px 34px var(--cover-shadow),
+      0 3px 9px var(--cover-shadow);
   }
 }
 .public-portfolio .project-content {
