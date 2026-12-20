@@ -113,7 +113,11 @@ export function Navigation({
   return (
     <>
       <aside className="folio-sidebar">
-        <Link href={`/${locale}`} className="folio-logo" aria-label="Charaf Barou home">
+        <Link
+          href={`/${locale}`}
+          className="folio-logo"
+          aria-label={locale === 'fr' ? 'CB. — Accueil de Charaf Barou' : 'CB. — Charaf Barou home'}
+        >
           CB<span>.</span>
         </Link>
         <nav aria-label="Main navigation">
@@ -132,7 +136,11 @@ export function Navigation({
         {themeControl}
       </aside>
       <header className="folio-topbar">
-        <Link href={`/${locale}`} className="folio-logo mobile-logo" aria-label="Charaf Barou home">
+        <Link
+          href={`/${locale}`}
+          className="folio-logo mobile-logo"
+          aria-label={locale === 'fr' ? 'CB. — Accueil de Charaf Barou' : 'CB. — Charaf Barou home'}
+        >
           CB<span>.</span>
         </Link>
         <VisitorCount locale={locale} />

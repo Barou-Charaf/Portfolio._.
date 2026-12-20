@@ -23,23 +23,7 @@ export function ProjectCard({
   const t = dict(locale);
   const [expanded, setExpanded] = useState(false);
   return (
-    <article
-      className="project-card tilt-card"
-      onPointerMove={(e) => {
-        if (e.pointerType !== 'mouse' || matchMedia('(prefers-reduced-motion: reduce)').matches)
-          return;
-        const r = e.currentTarget.getBoundingClientRect();
-        e.currentTarget.style.setProperty(
-          '--rx',
-          `${-(e.clientY - r.top - r.height / 2) / 130}deg`,
-        );
-        e.currentTarget.style.setProperty('--ry', `${(e.clientX - r.left - r.width / 2) / 130}deg`);
-      }}
-      onPointerLeave={(e) => {
-        e.currentTarget.style.setProperty('--rx', '0deg');
-        e.currentTarget.style.setProperty('--ry', '0deg');
-      }}
-    >
+    <article className="project-card tilt-card">
       {
         <Link
           href={`/${locale}/projects/${field(project, 'slug')}`}

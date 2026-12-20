@@ -1,13 +1,21 @@
 import type { Metadata } from 'next';
-import { siteUrl } from '@/lib/data';
-import '@fontsource/geist/400.css';
-import '@fontsource/geist/500.css';
-import '@fontsource/geist/600.css';
-import '@fontsource/geist/700.css';
-import '@fontsource/jetbrains-mono/400.css';
+import { isPreviewDeployment, siteUrl } from '@/lib/site';
+import '@fontsource/geist/latin-400.css';
+import '@fontsource/geist/latin-500.css';
+import '@fontsource/geist/latin-600.css';
+import '@fontsource/geist/latin-700.css';
+import '@fontsource/jetbrains-mono/latin-400.css';
 import '@/app/globals.css';
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl()),
+  applicationName: 'Charaf Barou Portfolio',
+  robots: isPreviewDeployment() ? { index: false, follow: false } : undefined,
+  verification: {
+    google: process.env.GOOGLE_SITE_VERIFICATION || undefined,
+    other: process.env.BING_SITE_VERIFICATION
+      ? { 'msvalidate.01': process.env.BING_SITE_VERIFICATION }
+      : undefined,
+  },
   title: { default: 'Charaf Barou — Software Engineer', template: '%s | Charaf Barou' },
   description:
     'Java, Spring Boot, distributed systems and DevOps. Software engineering portfolio of Charaf Barou.',
@@ -33,9 +41,9 @@ export default function DocumentLayout({
       </head>
       <body>
         <a className="skip-link" href="#main-content">
-          Skip to content
+          {locale === 'fr' ? 'Aller au contenu' : 'Skip to content'}
         </a>
-        <div id="main-content">{children}</div>
+        {children}
       </body>
     </html>
   );

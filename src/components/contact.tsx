@@ -1,12 +1,8 @@
 'use client';
-import { useEffect, useState } from 'react';
-import { useForm } from 'react-hook-form';
-import { zodResolver } from '@hookform/resolvers/zod';
-import { z } from 'zod';
+import { useEffect, useRef, useState } from 'react';
 import { Mail, Copy, Check, Send, MapPin } from 'lucide-react';
 import { Github, Linkedin } from '@/components/ui/brand-icons';
 import { Button } from '@/components/ui/button';
-import { contactSchema } from '@/lib/validation';
 import { dict } from '@/lib/i18n';
 import type { Locale, Profile } from '@/lib/types';
 import { safeUrl } from '@/lib/utils';
@@ -15,19 +11,12 @@ export function Contact({ profile, locale }: { profile: Profile; locale: Locale 
     [copied, setCopied] = useState(false),
     [result, setResult] = useState(''),
     [success, setSuccess] = useState(false);
-  const {
-    register,
-    handleSubmit,
-    formState: { errors, isSubmitting },
-    reset,
-    setValue,
-  } = useForm<z.infer<typeof contactSchema>>({
-    resolver: zodResolver(contactSchema),
-    defaultValues: { startedAt: 0, website: '' },
-  });
+  const [errors, setErrors] = useState<Record<string, { message: string }>>({});
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const startedAt = useRef(0);
   useEffect(() => {
-    setValue('startedAt', Date.now());
-  }, [setValue]);
+    startedAt.current = Date.now();
+  }, []);
   async function copy() {
     try {
       await navigator.clipboard.writeText(profile.email);
@@ -37,29 +26,47 @@ export function Contact({ profile, locale }: { profile: Profile; locale: Locale 
       setResult(profile.email);
     }
   }
-  async function submit(values: z.infer<typeof contactSchema>) {
+  async function submit(event: React.FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    if (isSubmitting) return;
+    const form = event.currentTarget;
+    setIsSubmitting(true);
+    setErrors({});
     setResult('');
     setSuccess(false);
     try {
+      // Validation is shared with the server, but its code is needed only on submission.
+      const { contactSchema } = await import('@/lib/contact-schema');
+      const parsed = contactSchema.safeParse({
+        ...Object.fromEntries(new FormData(form)),
+        startedAt: startedAt.current,
+      });
+      if (!parsed.success) {
+        const next: Record<string, { message: string }> = {};
+        for (const issue of parsed.error.issues) {
+          const field = String(issue.path[0]);
+          next[field] ||= { message: issue.message };
+        }
+        setErrors(next);
+        const first = form.elements.namedItem(String(parsed.error.issues[0].path[0]));
+        if (first instanceof HTMLElement) first.focus();
+        return;
+      }
       const response = await fetch('/api/contact', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(values),
+        body: JSON.stringify(parsed.data),
       });
       const body = await response.json();
       if (!response.ok) throw new Error(body.error);
       setSuccess(true);
       setResult(t.sent);
-      reset({
-        name: '',
-        email: '',
-        subject: '',
-        message: '',
-        website: '',
-        startedAt: values.startedAt,
-      });
+      form.reset();
+      startedAt.current = Date.now();
     } catch (error) {
       setResult(error instanceof Error ? error.message : 'Unable to send message.');
+    } finally {
+      setIsSubmitting(false);
     }
   }
   return (
@@ -105,40 +112,58 @@ export function Contact({ profile, locale }: { profile: Profile; locale: Locale 
           </div>
         )}
       </div>
-      <form className="contact-form" onSubmit={handleSubmit(submit)} noValidate>
+      <form className="contact-form" method="post" onSubmit={submit} noValidate>
+        <noscript>
+          <p className="muted">
+            {locale === 'fr'
+              ? 'Activez JavaScript pour ce formulaire, ou contactez-moi par e-mail.'
+              : 'Enable JavaScript for this form, or contact me by email.'}
+          </p>
+        </noscript>
         <div className="form-row">
           {(['name', 'email'] as const).map((key) => (
             <label key={key}>
               {t[key]}
               <input
-                {...register(key)}
+                name={key}
                 type={key === 'email' ? 'email' : 'text'}
                 autoComplete={key === 'email' ? 'email' : 'name'}
                 aria-invalid={!!errors[key]}
+                aria-describedby={errors[key] ? `contact-${key}-error` : undefined}
                 placeholder={
                   key === 'email' ? 'you@company.com' : locale === 'fr' ? 'Votre nom' : 'Jane Smith'
                 }
               />
-              {errors[key] && <span className="form-error">{errors[key]?.message}</span>}
+              {errors[key] && (
+                <span id={`contact-${key}-error`} className="form-error">
+                  {errors[key]?.message}
+                </span>
+              )}
             </label>
           ))}
         </div>
         <label>
           {t.subject}
           <input
-            {...register('subject')}
+            name="subject"
             aria-invalid={!!errors.subject}
+            aria-describedby={errors.subject ? 'contact-subject-error' : undefined}
             placeholder={
               locale === 'fr' ? 'Parlons de votre opportunité' : 'Let’s talk about an opportunity'
             }
           />
-          {errors.subject && <span className="form-error">{errors.subject.message}</span>}
+          {errors.subject && (
+            <span id="contact-subject-error" className="form-error">
+              {errors.subject.message}
+            </span>
+          )}
         </label>
         <label>
           {t.message}
           <textarea
-            {...register('message')}
+            name="message"
             aria-invalid={!!errors.message}
+            aria-describedby={errors.message ? 'contact-message-error' : undefined}
             rows={5}
             placeholder={
               locale === 'fr'
@@ -146,11 +171,15 @@ export function Contact({ profile, locale }: { profile: Profile; locale: Locale 
                 : 'Tell me a little about what you have in mind…'
             }
           />
-          {errors.message && <span className="form-error">{errors.message.message}</span>}
+          {errors.message && (
+            <span id="contact-message-error" className="form-error">
+              {errors.message.message}
+            </span>
+          )}
         </label>
         <label className="honeypot" aria-hidden="true">
           Website
-          <input {...register('website')} tabIndex={-1} autoComplete="off" />
+          <input name="website" tabIndex={-1} autoComplete="off" />
         </label>
         <Button type="submit" disabled={isSubmitting}>
           <Send size={16} />

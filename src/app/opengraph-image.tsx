@@ -6,7 +6,7 @@ export default function Image() {
   return new ImageResponse(
     <div
       style={{
-        background: '#08090B',
+        background: '#0d0f10',
         width: '100%',
         height: '100%',
         display: 'flex',
@@ -14,16 +14,16 @@ export default function Image() {
         padding: '90px',
         color: '#F5F5F5',
         fontFamily: 'sans-serif',
-        borderBottom: '8px solid #8B5CF6',
+        borderBottom: '8px solid #ffecc7',
       }}
     >
-      <div style={{ fontSize: 28, color: '#A78BFA', marginBottom: 75 }}>charaf.dev</div>
+      <div style={{ fontSize: 28, color: '#ffecc7', marginBottom: 75 }}>www.charafbarou.dev</div>
       <div style={{ fontSize: 72, fontWeight: 700 }}>Charaf Barou.</div>
-      <div style={{ fontSize: 42, color: '#A78BFA', marginTop: 15 }}>
-        Building scalable software.
+      <div style={{ fontSize: 42, color: '#ffecc7', marginTop: 15 }}>
+        Java & Spring Boot · Backend
       </div>
       <div style={{ fontSize: 24, color: '#9CA3AF', marginTop: 48 }}>
-        Java · Spring Boot · Microservices · DevOps
+        Software engineering student · Morocco · DevOps
       </div>
     </div>,
     size,

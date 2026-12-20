@@ -9,6 +9,7 @@ export type ContentRecord = {
   sort_order: number;
   data: Record<string, unknown>;
   created_at?: string;
+  updated_at?: string;
 };
 export type Profile = {
   name: string;

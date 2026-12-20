@@ -21,7 +21,7 @@ import { safeUrl } from '@/lib/utils';
 import { Button } from './ui/button';
 import { Navigation } from './navigation';
 import { Reveal } from './effects';
-import { Terminal } from './terminal';
+import { TechnicalConsole } from './technical-console';
 import { Projects } from './projects';
 import { Skills } from './skills';
 import { Architecture } from './architecture';
@@ -118,15 +118,7 @@ export function PortfolioPage({ data, locale }: { data: Portfolio; locale: Local
             description={t.architectureDesc}
           />
           <Architecture locale={locale} />
-          <details className="technical-console">
-            <summary>
-              {locale === 'fr'
-                ? 'Explorer le terminal interactif'
-                : 'Explore the interactive terminal'}{' '}
-              <ChevronDown size={17} />
-            </summary>
-            <Terminal profile={p} />
-          </details>
+          <TechnicalConsole profile={p} locale={locale} />
         </Reveal>
       </section>
     ),
@@ -284,7 +276,7 @@ export function PortfolioPage({ data, locale }: { data: Portfolio; locale: Local
   return (
     <>
       <Navigation locale={locale} resume={cvDownload} sections={data.settings.sections} />
-      <main className="portfolio-main">
+      <main id="main-content" tabIndex={-1} className="portfolio-main">
         <div className="page-orbits" aria-hidden="true">
           <span />
           <span />
@@ -355,8 +347,9 @@ export function PortfolioPage({ data, locale }: { data: Portfolio; locale: Local
                   width={1254}
                   height={1254}
                   alt={p.name}
-                  priority
-                  sizes="(max-width: 760px) 85vw, (max-width: 1200px) 40vw, 26vw"
+                  preload
+                  fetchPriority="high"
+                  sizes="(max-width: 760px) 245px, (max-width: 1099px) 350px, 230px"
                   unoptimized={Boolean(p.portrait)}
                 />
               </div>
