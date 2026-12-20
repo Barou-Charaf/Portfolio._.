@@ -1,3 +1,4 @@
+import { readLimitedText } from '@/lib/request-body';
 import { NextResponse } from 'next/server';
 import { revalidateTag } from 'next/cache';
 import { requireAdmin } from '@/lib/supabase/server';
@@ -50,7 +51,7 @@ export async function POST(request: Request, { params }: Context) {
     const { db } = await requireAdmin();
     const { resource } = await params;
     if (!isResource(resource) || resource === 'activity_logs') throw new Error('Invalid resource');
-    const raw = await request.text();
+    const raw = await readLimitedText(request, 200000);
     if (raw.length > 200000) throw new Error('Record is too large');
     const body = JSON.parse(raw);
     if (resource === 'contact_messages') {

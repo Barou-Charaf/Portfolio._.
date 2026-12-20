@@ -1,7 +1,8 @@
 import { notFound } from 'next/navigation';
 import type { Metadata } from 'next';
-import { getPortfolio, siteUrl } from '@/lib/data';
+import { getPortfolio } from '@/lib/data';
 import { PortfolioPage } from '@/components/portfolio';
+import { publicMetadata, profileGraph, serializeJsonLd } from '@/lib/seo';
 import type { Locale } from '@/lib/types';
 export async function generateMetadata({
   params,
@@ -9,25 +10,17 @@ export async function generateMetadata({
   params: Promise<{ locale: string }>;
 }): Promise<Metadata> {
   const { locale } = await params;
-  const { settings: s } = await getPortfolio();
-  const description = locale === 'fr' ? s.description_fr : s.description;
-  return {
-    title: { absolute: s.title },
+  if (locale !== 'en' && locale !== 'fr') notFound();
+  const data = await getPortfolio();
+  const s = data.settings;
+  const description = `${data.profile.name} · ${data.profile.location}. ${locale === 'fr' ? s.description_fr : s.description}`;
+  return publicMetadata({
+    title: s.title,
     description,
-    alternates: {
-      canonical: `${siteUrl()}/${locale}`,
-      languages: { en: `${siteUrl()}/en`, fr: `${siteUrl()}/fr` },
-    },
-    openGraph: {
-      title: s.title,
-      description,
-      url: `${siteUrl()}/${locale}`,
-      type: 'website',
-      locale: locale === 'fr' ? 'fr_FR' : 'en_US',
-      images: [s.og_image || '/opengraph-image'],
-    },
-    twitter: { card: 'summary_large_image' },
-  };
+    locale,
+    image: s.og_image,
+    defaultLanguage: s.default_language,
+  });
 }
 export default async function Home({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
@@ -35,18 +28,17 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
   const data = await getPortfolio();
   return (
     <div>
+      <link
+        rel="preload"
+        href="/fonts/geist-latin-800-normal.woff2"
+        as="font"
+        type="font/woff2"
+        crossOrigin="anonymous"
+      />
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
-          __html: JSON.stringify({
-            '@context': 'https://schema.org',
-            '@type': 'Person',
-            name: data.profile.name,
-            url: siteUrl(),
-            email: data.profile.email,
-            jobTitle: 'Software Engineering Student',
-            sameAs: [data.profile.github, data.profile.linkedin],
-          }).replace(/</g, '\\u003c'),
+          __html: serializeJsonLd(profileGraph(data, locale as Locale)),
         }}
       />
       <PortfolioPage data={data} locale={locale as Locale} />

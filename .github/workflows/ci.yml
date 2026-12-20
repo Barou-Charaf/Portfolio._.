@@ -1,14 +1,32 @@
 name: Portfolio checks
 on:
   push:
-    branches: [main]
+    branches: [dev, main]
   pull_request:
+    branches: [dev, main]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: portfolio-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
 jobs:
   verify:
     runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      # CI never needs production credentials or writes to the live CMS.
+      PORTFOLIO_DATA_SOURCE: snapshot
+      NEXT_PUBLIC_SITE_URL: https://www.charafbarou.dev
+      NEXT_TELEMETRY_DISABLED: '1'
+      VISITOR_STORAGE: local
+      VISITOR_DB_PATH: /tmp/portfolio-ci-visitors.sqlite
+      PLAYWRIGHT_BASE_URL: http://127.0.0.1:3100
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7.2.0
         with:
           node-version: 24
           cache: npm
@@ -16,11 +34,13 @@ jobs:
       - run: npm run lint
       - run: npm run typecheck
       - run: npm test
+      - run: npm audit --omit=dev --audit-level=high
       - run: npm run build
       - run: npx playwright install --with-deps chrome
       - run: npm run test:e2e
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7.0.2
         if: failure()
         with:
           name: playwright-results
           path: test-results/
+          retention-days: 7

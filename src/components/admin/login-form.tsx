@@ -7,7 +7,7 @@ import { Button } from '@/components/ui/button';
 export function LoginForm({ configured }: { configured: boolean }) {
   const [state, action, pending] = useActionState(login, { error: '' });
   return (
-    <main className="admin-login">
+    <main id="main-content" tabIndex={-1} className="admin-login">
       <Link href="/en" className="brand">
         <span className="brand-mark">
           <Code2 />

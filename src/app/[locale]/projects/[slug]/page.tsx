@@ -5,7 +5,8 @@ import type { Metadata } from 'next';
 import ReactMarkdown from 'react-markdown';
 import { ExternalLink, ChevronLeft, Check } from 'lucide-react';
 import { Github } from '@/components/ui/brand-icons';
-import { getPortfolio, siteUrl } from '@/lib/data';
+import { getPortfolio } from '@/lib/data';
+import { publicMetadata, projectGraph, serializeJsonLd } from '@/lib/seo';
 import { dict } from '@/lib/i18n';
 import { field, localized, strings, type Locale } from '@/lib/types';
 import { safeUrl } from '@/lib/utils';
@@ -18,21 +19,24 @@ import { TechnologyBadge } from '@/components/ui/technology-badge';
 type Props = { params: Promise<{ locale: string; slug: string }> };
 export async function generateStaticParams() {
   const data = await getPortfolio();
-  return data.projects.map((project) => ({ slug: field(project, 'slug') }));
+  return data.projects
+    .filter((p) => p.published)
+    .map((project) => ({ slug: field(project, 'slug') }));
 }
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { locale, slug } = await params;
+  if (locale !== 'en' && locale !== 'fr') notFound();
   const data = await getPortfolio();
-  const p = data.projects.find((p) => p.data.slug === slug);
-  return {
-    title: p ? localized(p, 'title', locale as Locale) : 'Project not found',
-    description: p ? localized(p, 'description', locale as Locale) : '',
-    alternates: {
-      canonical: `${siteUrl()}/${locale}/projects/${slug}`,
-      languages: { en: `${siteUrl()}/en/projects/${slug}`, fr: `${siteUrl()}/fr/projects/${slug}` },
-    },
-    openGraph: { images: [(p && field(p, 'cover')) || '/opengraph-image'] },
-  };
+  const p = data.projects.find((p) => p.published && p.data.slug === slug);
+  if (!p) notFound();
+  return publicMetadata({
+    title: `${localized(p, 'title', locale)} | ${data.profile.name}`,
+    description: localized(p, 'description', locale),
+    locale,
+    path: `/projects/${slug}`,
+    image: field(p, 'cover'),
+    defaultLanguage: data.settings.default_language,
+  });
 }
 export default async function Project({ params }: Props) {
   const { locale: l, slug } = await params;
@@ -40,7 +44,7 @@ export default async function Project({ params }: Props) {
   const locale = l as Locale,
     t = dict(locale),
     data = await getPortfolio(),
-    p = data.projects.find((p) => p.data.slug === slug);
+    p = data.projects.find((p) => p.published && p.data.slug === slug);
   if (!p) notFound();
   const index = data.projects.indexOf(p);
   const alts = Object.fromEntries(
@@ -56,6 +60,12 @@ export default async function Project({ params }: Props) {
   ];
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: serializeJsonLd(projectGraph(p, locale, data.profile.name)),
+        }}
+      />
       <Navigation
         locale={locale}
         sections={data.settings.sections}
@@ -68,7 +78,7 @@ export default async function Project({ params }: Props) {
             : undefined
         }
       />
-      <main className="container project-detail">
+      <main id="main-content" tabIndex={-1} className="container project-detail">
         <Link href={`/${locale}#projects`} className="back-link">
           <ChevronLeft size={16} />
           {t.back}
@@ -112,6 +122,8 @@ export default async function Project({ params }: Props) {
               width={1400}
               height={700}
               unoptimized
+              preload
+              fetchPriority="high"
             />
           ) : (
             <>

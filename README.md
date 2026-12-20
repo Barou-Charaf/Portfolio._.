@@ -19,7 +19,7 @@ The supplied content is in `src/data/portfolio.json`. It is the bundled public f
 ## Supabase setup
 
 1. Create a free Supabase project.
-2. Run both SQL files in `supabase/migrations` in filename order using the SQL Editor. Alternatively, link the project with the Supabase CLI and run `supabase db push`.
+2. Run all SQL files in `supabase/migrations` in filename order using the SQL Editor. Alternatively, link the project with the Supabase CLI and run `supabase db push`.
 3. Run `supabase/seed.sql` once. It is idempotent by stable record IDs and will not overwrite edited records.
 4. In Authentication settings, **disable new user sign-ups**. Use email/password authentication. Set the site URL to your local or deployed site.
 5. In Authentication → Users, create your administrator account with a strong password. Copy its user UUID. Enroll it from the SQL Editor:
@@ -35,7 +35,7 @@ There is no public registration or role-management endpoint. Do not put the UUID
 
 | Variable                               | Purpose                                                                     |
 | -------------------------------------- | --------------------------------------------------------------------------- |
-| `NEXT_PUBLIC_SITE_URL`                 | Full origin, e.g. `http://localhost:3000` or your Vercel URL                |
+| `NEXT_PUBLIC_SITE_URL`                 | Request origin: localhost in development, `https://www.charafbarou.dev` in production                |
 | `NEXT_PUBLIC_SUPABASE_URL`             | Supabase project URL                                                        |
 | `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` | Public publishable key (legacy anon keys also work)                         |
 | `SUPABASE_SERVICE_ROLE_KEY`            | Server-only secret for contact persistence and authorized signed media URLs |
@@ -109,14 +109,14 @@ The schema combines relational IDs, joins and constraints with typed JSONB conte
 
 Successful public reads are retained in the Next.js Data Cache (`published-portfolio-v1`). Saving content expires the `portfolio` tag so the next public visit regenerates with the saved content. Public English/French pages and existing project details are pre-rendered and cached; normal visits do not repeat database reads or server rendering. They refresh at most hourly unless a CMS save invalidates them sooner. Metadata and page reads are deduplicated per render. Failed database refreshes throw rather than overwrite the cached data.
 
-The committed `src/data/portfolio.json` is a persistent, independent fallback for initial requests when Supabase is unavailable, paused, or not configured. It survives app restarts and deployments. To capture updated published content in this bundled fallback:
+The committed `src/data/portfolio.json` is used when Supabase is unconfigured or `PORTFOLIO_DATA_SOURCE=snapshot` is explicitly selected for offline development/CI. A configured live database failure does not switch to old snapshot content. To update the offline snapshot:
 
 ```bash
 npm run snapshot
 # Review and commit src/data/portfolio.json, then redeploy.
 ```
 
-The export uses the public key and published rows only, and replaces the file atomically after every query succeeds. Live published content refreshes automatically after CMS saves; updating the bundled fallback requires this export and deployment. The fallback contains text and asset references, not copies of remote Storage files. Previously unseen remote assets need Supabase to be available. A database outage during a cold cache can therefore show the last bundled version, while warm deployments retain the most recent cached public version.
+The export uses the public key and published rows only, and replaces the file atomically after every query succeeds. Live published content refreshes automatically after CMS saves; updating the bundled fallback requires this export and deployment. The fallback contains text and asset references, not copies of remote Storage files. Previously unseen remote assets need Supabase to be available. A database outage during a cold cache/build now fails visibly; warm ISR deployments can retain the most recent successful cached public version.
 
 ## Local speed and rendering
 
@@ -129,13 +129,13 @@ npm start
 
 Stop the dev server first if it occupies port 3000. Rebuild after code changes. CMS content changes do not require a rebuild.
 
-Public sections render visibly in the initial HTML, even with JavaScript disabled. Scroll effects animate only a small movement; they never hide entire sections while waiting for hydration. The terminal is interactive immediately, its typing timer stops on completion, and reduced-motion preferences disable decorative movement. Locale-specific root layouts preserve the correct HTML language without forcing every public route into request-time rendering. Every section has its own full-width space and follows the configured order; Projects and Skills are never combined. Project cards show clearly labeled concept illustrations until you upload real screenshots. The hero presents your portrait, software developer identity, education, availability and contact links.
+Public sections render visibly in the initial HTML, even with JavaScript disabled. Scroll effects animate only a small movement; they never hide entire sections while waiting for hydration. The terminal loads when opened, its typing timer stops on completion or closing, and reduced-motion preferences disable decorative movement. Locale-specific root layouts preserve the correct HTML language without forcing every public route into request-time rendering. Every section has its own full-width space and follows the configured order; Projects and Skills are never combined. Project cards show clearly labeled concept illustrations until you upload real screenshots. The hero presents your portrait, software developer identity, education, availability and contact links.
 
 ## Deploy on Vercel Hobby
 
 1. Push this repository to GitHub.
 2. Import it into Vercel using the Next.js framework preset. Select Node.js 24.
-3. Set all environment variables above for the intended environment. Set `NEXT_PUBLIC_SITE_URL` to the actual `https://your-project.vercel.app` URL; redeploy after correcting it.
+3. Set all environment variables above for the intended environment. Set production `NEXT_PUBLIC_SITE_URL` to `https://www.charafbarou.dev`; redeploy after correcting it. Canonical URLs always use this production domain.
 4. Use the standard `npm run build` command and the default Next.js output. No dedicated backend is needed.
 5. Update Supabase Authentication's site URL and allowed redirects to the deployment origin. Keep public sign-ups disabled.
 6. Sign in at `/admin/login`, verify the seeded content, and send a real test message before sharing the portfolio.
@@ -190,3 +190,7 @@ The migration adds a separate statistics table and restricted server-only functi
 ### English and French CV downloads
 
 The public CV section displays separate English and French downloads. **Admin → Resumes** has two independent PDF upload cards. Choose a file in the matching language card, enable its public download checkbox, and click **Save English CV** or **Save French CV**. Each card keeps its own file, visibility, and save status; replacing one version leaves the other unchanged. Missing published versions show “Coming soon”. Uploaded PDFs download through the existing protected media route.
+
+## Production SEO, CI and search-console setup
+
+See [production-readiness.md](docs/production-readiness.md) for the audit, implemented changes, verification results and exact Google/Bing, Vercel and Supabase account steps. The CI workflow covers both `dev` and `main`; preview deployments are excluded from indexing.

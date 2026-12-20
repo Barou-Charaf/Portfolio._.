@@ -125,6 +125,8 @@ test('reference themes, portrait, navigation and project pages remain consistent
   page,
   isMobile,
 }) => {
+  // This journey crosses several pages and themes; retain short per-assertion timeouts.
+  test.setTimeout(60000);
   await page.goto('/en');
   await expect(page.locator('.portrait-image img')).toHaveAttribute('alt', 'Charaf Barou');
   await expect(page.locator('.visitor-count')).not.toContainText('active users');

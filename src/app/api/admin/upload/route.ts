@@ -1,3 +1,4 @@
+import { readLimitedBody } from '@/lib/request-body';
 import { NextResponse } from 'next/server';
 import { randomUUID } from 'node:crypto';
 import { requireAdmin } from '@/lib/supabase/server';
@@ -9,7 +10,10 @@ export async function POST(request: Request) {
     const { db } = await requireAdmin();
     if (Number(request.headers.get('content-length') || 0) > 4500000)
       throw new Error('Upload limit is 4 MB per request');
-    const form = await request.formData();
+    const bytesBody = await readLimitedBody(request, 4500000);
+    const form = await new Response(bytesBody, {
+      headers: { 'Content-Type': request.headers.get('content-type') || '' },
+    }).formData();
     const file = form.get('file');
     if (!(file instanceof File) || file.size > 4 * 1024 * 1024 || file.size === 0)
       throw new Error('Choose a nonempty file under 4 MB');

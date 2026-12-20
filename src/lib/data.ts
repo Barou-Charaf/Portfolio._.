@@ -40,13 +40,8 @@ const readLive = unstable_cache(
   { revalidate: 3600, tags: ['portfolio'] },
 );
 export const getPortfolio = cache(async (): Promise<Portfolio> => {
-  if (!configured()) return seed as Portfolio;
-  try {
-    return await readLive();
-  } catch {
-    return seed as Portfolio;
-  }
+  if (process.env.PORTFOLIO_DATA_SOURCE === 'snapshot' || !configured()) return seed as Portfolio;
+  // Let ISR retain its last successful result; never resurrect stale seed projects on outages.
+  return readLive();
 });
-export function siteUrl() {
-  return (process.env.NEXT_PUBLIC_SITE_URL || 'http://localhost:3000').replace(/\/$/, '');
-}
+export { siteUrl } from './site';

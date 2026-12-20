@@ -135,7 +135,7 @@ export function AdminShell({ children, email }: { children: React.ReactNode; ema
           <span className="admin-email">{email}</span>
           <div className="admin-avatar">CB</div>
         </header>
-        <main className="admin-content">{children}</main>
+        <main id="main-content" tabIndex={-1} className="admin-content">{children}</main>
       </div>
     </div>
   );

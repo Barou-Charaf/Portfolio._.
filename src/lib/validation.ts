@@ -1,12 +1,6 @@
 import { z } from 'zod';
-export const contactSchema = z.object({
-  name: z.string().trim().min(2).max(100),
-  email: z.email().max(254),
-  subject: z.string().trim().min(3).max(160),
-  message: z.string().trim().min(20).max(5000),
-  website: z.string().max(0).optional(),
-  startedAt: z.number().finite(),
-});
+export { contactSchema } from './contact-schema';
+
 const url = z.union([
   z.literal(''),
   z.url().refine((v) => /^https?:\/\//.test(v), 'Use an HTTPS or HTTP URL'),
