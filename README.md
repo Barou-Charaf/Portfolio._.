@@ -194,3 +194,14 @@ The public CV section displays separate English and French downloads. **Admin �
 ## Production SEO, CI and search-console setup
 
 See [production-readiness.md](docs/production-readiness.md) for the audit, implemented changes, verification results and exact Google/Bing, Vercel and Supabase account steps. The CI workflow covers both `dev` and `main`; preview deployments are excluded from indexing.
+
+### Fixing a visitor API 503
+
+If `/api/visitors` reports `VISITOR_SETUP_REQUIRED`, check that the visitor table and RPC exist. The December 21 diagnosis found both absent in the hosted project (`PGRST205` / `PGRST202`).
+
+1. Open your Supabase project → **SQL Editor** → **New query**.
+2. Paste the complete contents of `supabase/migrations/202612210001_repair_visitor_counter.sql` and run it. This creates missing objects, retains any existing counts, preserves private access and reloads the API schema cache. It is safe to run again.
+3. Confirm Vercel has `NEXT_PUBLIC_SUPABASE_URL` and the server-only `SUPABASE_SERVICE_ROLE_KEY`; use `VISITOR_STORAGE=supabase` on hosting. Redeploy only if environment variables or application code changed.
+4. Refresh the portfolio. `/api/visitors` should return a numeric count; refreshing the same browser must not add another visitor. An empty counter correctly starts at zero until the first browser visit. Earlier failed visits cannot be reconstructed.
+
+Apply the SQL to the same Supabase project configured in Vercel. Pushing code alone does not run database migrations. Do not create a public insert/read policy for this table or expose the service-role key.

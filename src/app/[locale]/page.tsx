@@ -2,6 +2,7 @@ import { notFound } from 'next/navigation';
 import type { Metadata } from 'next';
 import { getPortfolio } from '@/lib/data';
 import { PortfolioPage } from '@/components/portfolio';
+import { homeMetaDescription } from '@/lib/meta-descriptions';
 import { publicMetadata, profileGraph, serializeJsonLd } from '@/lib/seo';
 import type { Locale } from '@/lib/types';
 export async function generateMetadata({
@@ -13,7 +14,7 @@ export async function generateMetadata({
   if (locale !== 'en' && locale !== 'fr') notFound();
   const data = await getPortfolio();
   const s = data.settings;
-  const description = `${data.profile.name} · ${data.profile.location}. ${locale === 'fr' ? s.description_fr : s.description}`;
+  const description = homeMetaDescription(data.profile, s, locale);
   return publicMetadata({
     title: s.title,
     description,

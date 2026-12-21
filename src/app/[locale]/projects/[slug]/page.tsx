@@ -6,6 +6,7 @@ import ReactMarkdown from 'react-markdown';
 import { ExternalLink, ChevronLeft, Check } from 'lucide-react';
 import { Github } from '@/components/ui/brand-icons';
 import { getPortfolio } from '@/lib/data';
+import { projectMetaDescription } from '@/lib/meta-descriptions';
 import { publicMetadata, projectGraph, serializeJsonLd } from '@/lib/seo';
 import { dict } from '@/lib/i18n';
 import { field, localized, strings, type Locale } from '@/lib/types';
@@ -31,7 +32,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!p) notFound();
   return publicMetadata({
     title: `${localized(p, 'title', locale)} | ${data.profile.name}`,
-    description: localized(p, 'description', locale),
+    description: projectMetaDescription(p, locale, data.profile.name),
     locale,
     path: `/projects/${slug}`,
     image: field(p, 'cover'),
