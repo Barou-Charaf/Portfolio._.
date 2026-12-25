@@ -4,6 +4,7 @@ import { UsersRound } from 'lucide-react';
 import type { Locale } from '@/lib/types';
 export function VisitorCount({ locale }: { locale: Locale }) {
   const [count, setCount] = useState<number | null>(null);
+  const formattedCount = count === null ? '—' : new Intl.NumberFormat(locale).format(count);
   useEffect(() => {
     const controller = new AbortController();
     async function load() {
@@ -43,14 +44,20 @@ export function VisitorCount({ locale }: { locale: Locale }) {
       className="visitor-count"
       title={
         locale === 'fr'
-          ? 'Navigateurs distincts depuis l’activation du compteur. Aucun nom ni adresse IP conservé.'
-          : 'Distinct browsers since tracking began. No names or IP addresses stored.'
+          ? `${formattedCount} ${count === 1 ? 'visiteur est passé par ici, vous compris ! 👋' : 'visiteurs sont passés par ici, vous compris ! 👋'}`
+          : `${formattedCount} ${count === 1 ? 'visitor has stopped by, including you! 👋' : 'visitors have stopped by, including you! 👋'}`
       }
     >
       <UsersRound size={18} />
       <span>
-        <strong>{count === null ? '—' : new Intl.NumberFormat(locale).format(count)}</strong>{' '}
-        {locale === 'fr' ? 'visiteurs' : 'visitors'}
+        <strong>{formattedCount}</strong>{' '}
+        {locale === 'fr'
+          ? count === 1
+            ? 'visiteur'
+            : 'visiteurs'
+          : count === 1
+            ? 'visitor'
+            : 'visitors'}
       </span>
     </span>
   );
